@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>揉米道 ROUMIDAΟ - 台灣在地迴轉壽司 App 原型</title>
+  <!-- 載入 Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- 載入 Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- 載入 Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rice: '#FAF7F0',       // 暖米白底色
+            riceCard: '#FFFFFF',   // 卡片純白
+            paddy: '#2F5D46',      // 稻穗綠主色
+            paddyDark: '#214332',  // 深稻綠
+            paddyLight: '#E7EFEA', // 淺稻綠底
+            vitality: '#E86A33',   // 活力橘強調色
+            vitalityLight: '#FDF0E9',
+            ink: '#1E2923',        // 深墨綠黑文字
+            muted: '#64726A'       // 輔助灰綠文字
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            display: ['Inter', '"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* 隱藏卷軸但保留滑動功能，還原真實手機 App 體驗 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* 手機外框陰影與質感 */
+    .phone-bezel {
+      box-shadow: 0 25px 60px -15px rgba(33, 67, 50, 0.28), 0 0 0 10px #1C2520, 0 0 0 12px #3A4A42;
+    }
+    @media (max-width: 480px) {
+      .phone-bezel {
+        box-shadow: none;
+        border-radius: 0 !important;
+        width: 100vw !important;
+        height: 100vh !important;
+        max-height: 100vh !important;
+      }
+    }
+    /* 票券鋸齒缺口效果 */
+    .ticket-notch-left, .ticket-notch-right {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background-color: #FAF7F0;
+      border-radius: 9999px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+    .ticket-notch-left { left: -9px; }
+    .ticket-notch-right { right: -9px; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-[#EDE8DC] via-[#E3DDD0] to-[#D6CFC0] min-h-screen flex flex-col items-center justify-center p-0 sm:p-4 font-sans text-ink selection:bg-paddy selection:text-white">
+
+  <!-- 桌面展示輔助工具列（僅在寬螢幕顯示，方便簡報演示） -->
+  <div class="hidden md:flex items-center justify-between w-full max-w-[410px] mb-3 px-2 text-xs text-paddyDark/80">
+    <div class="flex items-center gap-1.5 font-medium">
+      <span class="inline-block w-2 h-2 rounded-full bg-vitality animate-pulse"></span>
+      <span>《揉米道 ROUMIDAΟ》App 互動原型</span>
+    </div>
+    <button onclick="openDemoGuide()" class="underline hover:text-vitality transition">簡報演示小抄</button>
+  </div>
+
+  <!-- 手機主外框 -->
+  <div id="phone-frame" class="phone-bezel relative w-full max-w-[400px] h-[812px] max-h-[92vh] bg-rice rounded-[42px] overflow-hidden flex flex-col">
+    
+    <!-- 手機頂部狀態列 + 動態島 -->
+    <div class="bg-rice px-6 pt-3 pb-2 flex items-center justify-between text-[11px] font-display font-semibold text-ink shrink-0 z-20">
+      <span>22:48</span>
+      <div class="w-24 h-5 bg-[#1C2520] rounded-full flex items-center justify-end px-2">
+        <span class="w-2 h-2 rounded-full bg-paddy border border-white/20"></span>
+      </div>
+      <div class="flex items-center gap-1">
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <i data-lucide="battery-full" class="w-4 h-4 text-paddy"></i>
+      </div>
+    </div>
+
+    <!-- 全局 Toast 提示訊息（取代 alert） -->
+    <div id="toast-box" class="pointer-events-none fixed sm:absolute top-14 left-1/2 -translate-x-1/2 z-50 w-[88%] transition-all duration-300 opacity-0 -translate-y-3">
+      <div class="bg-paddyDark text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-medium border border-white/10">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-vitality shrink-0"></i>
+        <span id="toast-text">操作成功</span>
+      </div>
+    </div>
+
+    <!-- 主內容捲動區域 -->
+    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+      
+      <!-- ==================== 1. 首頁 (HOME) ==================== -->
+      <section id="tab-home" class="tab-panel px-4 pt-2 space-y-4">
+        <!-- 頂部品牌列 -->
+        <header class="flex items-center justify-between">
+          <div class="flex items-center gap-2.5">
+            <!-- 雙色視覺錯位 Logo SVG -->
+            <div class="w-10 h-10 rounded-2xl bg-paddy flex items-center justify-center shadow-sm relative overflow-hidden">
+              <svg viewBox="0 0 40 40" class="w-7 h-7">
+                <!-- 錯位雙層米粒與迴轉軌道意象 -->
+                <path d="M12 24C12 16 18 10 25 10C25 18 19 24 12 24Z" fill="#FAF7F0" />
+                <path d="M16 30C16 22 22 16 29 16C29 24 23 30 16 30Z" fill="#E86A33" fill-opacity="0.92" />
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <h1 class="text-base font-black tracking-tight text-paddyDark">揉米道</h1>
+                <span class="text-[10px] font-display font-bold tracking-widest text-paddy/70 bg-paddyLight px-1.5 py-0.5 rounded-md">ROUMIDAΟ</span>
+              </div>
+              <p class="text-[11px] text-muted">手揉在地米，導向全世界</p>
+            </div>
+          </div>
+          <!-- 會員條碼與通知快捷 -->
+          <div class="flex items-center gap-1.5">
+            <button onclick="switchTab('coupons')" class="relative p-2 rounded-xl bg-white border border-paddy/10 text-paddyDark hover:bg-paddyLight transition" title="商品券">
+              <i data-lucide="ticket" class="w-4 h-4 text-vitality"></i>
+              <span id="home-coupon-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-vitality text-white text-[10px] font-bold flex items-center justify-center">3</span>
+            </button>
+            <button onclick="openMemberBarcode()" class="flex items-center gap-1 bg-paddy text-white px-2.5 py-2 rounded-xl text-xs font-bold shadow-sm hover:bg-paddyDark transition">
+              <i data-lucide="qr-code" class="w-3.5 h-3.5"></i>
+              <span>會員碼</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- 當月在地主題活動 Banner（每月一換） -->
+        <div class="relative rounded-3xl bg-gradient-to-br from-paddy to-paddyDark text-white p-4 overflow-hidden shadow-md">
+          <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-vitality/25 blur-sm"></div>
+          <div class="absolute right-3 bottom-3 text-4xl select-none">🍣</div>
+          <div class="inline-flex items-center gap-1 bg-vitality text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full mb-2">
+            <i data-lucide="sparkles" class="w-3 h-3"></i>
+            <span>11月限定主題企劃</span>
+          </div>
+          <h2 class="text-lg font-black leading-snug">雲林黑蒜 × 花蓮富里米</h2>
+          <p class="text-xs text-white/85 mt-1 max-w-[230px]">當季小農直採鮮作，全系列 40 元起！</p>
+          <div class="mt-3 flex items-center gap-2">
+            <button onclick="switchTab('menu', '季節在地限定')" class="bg-white text-paddyDark text-xs font-bold px-3.5 py-1.5 rounded-xl shadow-sm hover:bg-rice transition">
+              搶先看當季菜單 →
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 大核心功能快捷磚（圖多字少直覺入口） -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <!-- 線上訂位（即時顯示候位） -->
+          <button onclick="switchTab('booking')" class="bg-white p-3.5 rounded-2xl border border-paddy/10 shadow-sm text-left hover:border-paddy/40 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-paddyLight text-paddy flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold bg-vitalityLight text-vitality px-2 py-0.5 rounded-full">現場候位 6 組</span>
+            </div>
+            <div class="font-bold text-sm text-ink">線上訂位</div>
+            <div class="text-[11px] text-muted mt-0.5">預約時段・即時看候位</div>
+          </button>
+
+          <!-- 隨手取（限量套餐組合餐盒） -->
+          <button onclick="switchTab('grab')" class="bg-white p-3.5 rounded-2xl border border-paddy/10 shadow-sm text-left hover:border-vitality/50 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-vitalityLight text-vitality flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold bg-paddyLight text-paddy px-2 py-0.5 rounded-full">限量組合盒</span>
+            </div>
+            <div class="font-bold text-sm text-ink">隨手取快帶</div>
+            <div class="text-[11px] text-muted mt-0.5">查剩餘盒數・免等預訂</div>
+          </button>
+
+          <!-- 商品券（折價／折扣券） -->
+          <button onclick="switchTab('coupons')" class="bg-white p-3.5 rounded-2xl border border-paddy/10 shadow-sm text-left hover:border-paddy/40 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="ticket-percent" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded-full">85折 / 折10元</span>
+            </div>
+            <div class="font-bold text-sm text-ink">商品優惠券</div>
+            <div class="text-[11px] text-muted mt-0.5">領券折抵・結帳直接用</div>
+          </button>
+
+          <!-- 預覽菜單（含非海鮮與產地） -->
+          <button onclick="switchTab('menu', '全部')" class="bg-white p-3.5 rounded-2xl border border-paddy/10 shadow-sm text-left hover:border-paddy/40 transition group">
+            <div class="flex items-center justify-between mb-2">
+              <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:scale-105 transition">
+                <i data-lucide="utensils" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">40元起</span>
+            </div>
+            <div class="font-bold text-sm text-ink">預覽菜單</div>
+            <div class="text-[11px] text-muted mt-0.5">產地履歷・熟食非海鮮</div>
+          </button>
+        </div>
+
+        <!-- 會員點數與實體店內洞洞樂進度條（精簡視覺化） -->
+        <div onclick="switchTab('member')" class="cursor-pointer bg-white rounded-2xl p-3.5 border border-paddy/10 shadow-sm flex items-center justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex items-center justify-between text-xs mb-1.5">
+              <span class="font-bold text-paddyDark flex items-center gap-1">
+                <i data-lucide="grid-3x3" class="w-3.5 h-3.5 text-vitality"></i>
+                店內洞洞樂集盤進度
+              </span>
+              <span class="font-display font-bold text-vitality">8 / 10 盤</span>
+            </div>
+            <div class="w-full h-2 bg-rice rounded-full overflow-hidden">
+              <div class="h-full bg-vitality rounded-full" style="width: 80%"></div>
+            </div>
+            <p class="text-[10px] text-muted mt-1">回店內用再吃 2 盤，即可體驗實體店內洞洞樂 1 抽！</p>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-muted shrink-0"></i>
+        </div>
+
+        <!-- 本月小農人氣推薦（橫向卡片） -->
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h3 class="text-sm font-bold text-ink">本月小農必吃推薦</h3>
+            <button onclick="switchTab('menu', '全部')" class="text-xs text-paddy font-semibold">查看全部 ›</button>
+          </div>
+          <div class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1">
+            <div onclick="openDishModal(0)" class="min-w-[140px] bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm cursor-pointer hover:border-paddy transition">
+              <div class="h-16 rounded-xl bg-rice flex items-center justify-center text-3xl mb-2">🍣</div>
+              <span class="text-[10px] font-bold text-paddy bg-paddyLight px-1.5 py-0.5 rounded">雲林黑蒜</span>
+              <div class="font-bold text-xs mt-1 truncate">炙燒黑蒜旗魚肚</div>
+              <div class="font-display font-black text-sm text-vitality mt-0.5">$40</div>
+            </div>
+            <div onclick="openDishModal(2)" class="min-w-[140px] bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm cursor-pointer hover:border-paddy transition">
+              <div class="h-16 rounded-xl bg-rice flex items-center justify-center text-3xl mb-2">🍠</div>
+              <span class="text-[10px] font-bold text-amber-800 bg-amber-100 px-1.5 py-0.5 rounded">熟食・彰化地瓜</span>
+              <div class="font-bold text-xs mt-1 truncate">蜜地瓜厚燒玉子</div>
+              <div class="font-display font-black text-sm text-vitality mt-0.5">$40</div>
+            </div>
+            <div onclick="openDishModal(3)" class="min-w-[140px] bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm cursor-pointer hover:border-paddy transition">
+              <div class="h-16 rounded-xl bg-rice flex items-center justify-center text-3xl mb-2">🐟</div>
+              <span class="text-[10px] font-bold text-paddy bg-paddyLight px-1.5 py-0.5 rounded">台南七股</span>
+              <div class="font-bold text-xs mt-1 truncate">鹽烤虱目魚柳貫</div>
+              <div class="font-display font-black text-sm text-vitality mt-0.5">$60</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. 預覽菜單 (MENU) ==================== -->
+      <section id="tab-menu" class="tab-panel hidden px-4 pt-2 space-y-3">
+        <div>
+          <h2 class="text-lg font-black text-paddyDark">預覽菜單</h2>
+          <p class="text-xs text-muted">每貫皆使用花蓮富里契作米，點擊卡片看產地故事</p>
+        </div>
+
+        <!-- 分類篩選膠囊 -->
+        <div id="menu-filters" class="flex gap-1.5 overflow-x-auto no-scrollbar py-1">
+          <!-- 由 JS 動態渲染分類按鈕 -->
+        </div>
+
+        <!-- 菜單雙欄網格（圖多字少、價格與產地一目了然） -->
+        <div id="menu-grid" class="grid grid-cols-2 gap-2.5">
+          <!-- 由 JS 動態渲染菜色 -->
+        </div>
+      </section>
+
+      <!-- ==================== 3. 線上訂位 (BOOKING) ==================== -->
+      <section id="tab-booking" class="tab-panel hidden px-4 pt-2 space-y-3.5">
+        <div>
+          <h2 class="text-lg font-black text-paddyDark">線上訂位 & 即時候位</h2>
+          <p class="text-xs text-muted">免現場乾等，支援 1 人獨立吧台與團體桌席</p>
+        </div>
+
+        <!-- 選擇分店 -->
+        <div class="bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm">
+          <label class="text-[11px] font-bold text-muted block mb-1.5">選擇門市</label>
+          <select id="branch-select" onchange="updateQueueStatus()" class="w-full bg-rice text-ink font-bold text-sm px-3 py-2.5 rounded-xl border border-paddy/15 focus:outline-none focus:border-paddy">
+            <option value="gongguan">台北公館台大店（捷運公館站 2 號出口）</option>
+            <option value="hsinchu">新竹巨城中央店（附設專屬停車場）</option>
+            <option value="taichung">台中一中育才店（一中商圈入口）</option>
+          </select>
+        </div>
+
+        <!-- 即時候位人數看板（核心亮點） -->
+        <div class="bg-paddy text-white rounded-3xl p-4 shadow-md relative overflow-hidden">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-white/15 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+              <span class="w-2 h-2 rounded-full bg-vitality animate-ping"></span>
+              現場即時候位狀態
+            </span>
+            <span class="text-[11px] text-white/75">每分鐘更新</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 my-3.5 text-center">
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <div class="text-[11px] text-white/80">目前候位</div>
+              <div class="font-display text-2xl font-black mt-0.5">
+                <span id="queue-groups">6</span> <span class="text-xs font-normal">組 (<span id="queue-people">14</span>人)</span>
+              </div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <div class="text-[11px] text-white/80">預估等待</div>
+              <div class="font-display text-2xl font-black text-amber-300 mt-0.5">
+                <span id="queue-wait">15-20</span> <span class="text-xs font-normal text-white">分</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 抽號碼牌狀態或按鈕 -->
+          <div id="queue-ticket-area">
+            <button onclick="takeQueueNumber()" class="w-full bg-vitality hover:bg-vitality/90 text-white font-bold text-sm py-3 rounded-2xl shadow transition flex items-center justify-center gap-1.5">
+              <i data-lucide="ticket" class="w-4 h-4"></i>
+              <span>立即線上抽號碼牌</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 預約未來時段表單 -->
+        <div class="bg-white rounded-3xl p-4 border border-paddy/10 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-ink flex items-center gap-1.5">
+            <i data-lucide="calendar-plus" class="w-4 h-4 text-paddy"></i>
+            <span>提前預約用餐時段</span>
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] text-muted block mb-1">用餐日期</label>
+              <input id="book-date" type="date" value="2026-11-30" class="w-full bg-rice text-xs font-bold px-2.5 py-2 rounded-xl border border-paddy/15" />
+            </div>
+            <div>
+              <label class="text-[11px] text-muted block mb-1">人數與席位</label>
+              <select id="book-seats" class="w-full bg-rice text-xs font-bold px-2.5 py-2 rounded-xl border border-paddy/15">
+                <option value="1人（獨立安靜吧台座）">1人（獨立吧台座）</option>
+                <option value="2人（雙人對坐席）">2人（雙人席）</option>
+                <option value="4人（團體聚餐卡座）" selected>4人（團體卡座）</option>
+                <option value="6人（多人聚餐大桌）">6人（團體大桌）</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[11px] text-muted block mb-1.5">選擇時段</label>
+            <div id="time-slots" class="grid grid-cols-3 gap-1.5">
+              <button type="button" onclick="selectTimeSlot(this, '12:00')" class="time-btn py-2 rounded-xl text-xs font-bold border border-paddy/20 bg-rice text-ink">12:00</button>
+              <button type="button" onclick="selectTimeSlot(this, '18:00')" class="time-btn py-2 rounded-xl text-xs font-bold border-2 border-paddy bg-paddyLight text-paddyDark">18:00</button>
+              <button type="button" onclick="selectTimeSlot(this, '19:30')" class="time-btn py-2 rounded-xl text-xs font-bold border border-paddy/20 bg-rice text-ink">19:30</button>
+            </div>
+          </div>
+
+          <button onclick="confirmReservation()" class="w-full bg-paddy hover:bg-paddyDark text-white font-bold text-sm py-3 rounded-2xl transition">
+            確認預約訂位
+          </button>
+
+          <!-- 已預約憑證顯示區 -->
+          <div id="reservation-card" class="hidden bg-paddyLight/70 border border-paddy/20 rounded-2xl p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between font-bold text-paddyDark">
+              <span>✓ 已完成預約訂位</span>
+              <span class="font-display text-vitality">#RMD-882</span>
+            </div>
+            <p id="reservation-detail" class="text-muted text-[11px]"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. 隨手取 (GRAB & GO) ==================== -->
+      <section id="tab-grab" class="tab-panel hidden px-4 pt-2 space-y-3.5">
+        <div class="flex items-start justify-between">
+          <div>
+            <h2 class="text-lg font-black text-paddyDark">隨手取・限量組合盒</h2>
+            <p class="text-xs text-muted">店家每日現做限量外帶套組，免進店排隊直接拎走</p>
+          </div>
+          <span class="text-[10px] font-bold bg-vitalityLight text-vitality px-2.5 py-1 rounded-full shrink-0">非即期・現做限量</span>
+        </div>
+
+        <!-- 預計取餐時間 -->
+        <div class="bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm flex items-center justify-between">
+          <div class="flex items-center gap-2 text-xs font-bold text-ink">
+            <i data-lucide="clock" class="w-4 h-4 text-paddy"></i>
+            <span>預計到店自取</span>
+          </div>
+          <select id="pickup-time" class="bg-rice text-xs font-bold text-paddyDark px-3 py-1.5 rounded-xl border border-paddy/15">
+            <option>15 分鐘後快速自取</option>
+            <option>12:15 午餐時段自取</option>
+            <option>18:30 下班順路自取</option>
+          </select>
+        </div>
+
+        <!-- 限量組合餐盒清單（動態顯示剩餘盒數 + 預訂按鈕） -->
+        <div id="grab-list" class="space-y-3">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 我的隨手取預訂紀錄 -->
+        <div id="my-grab-orders" class="hidden bg-paddyDark text-white rounded-2xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span class="flex items-center gap-1.5">
+              <i data-lucide="check-circle" class="w-4 h-4 text-vitality"></i>
+              我的隨手取預訂清單
+            </span>
+            <span class="text-[10px] text-white/70">憑取餐碼至快取櫃領取</span>
+          </div>
+          <div id="grab-order-items" class="space-y-1.5 text-xs"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 5. 商品券 (COUPONS - 折價/折扣券) ==================== -->
+      <section id="tab-coupons" class="tab-panel hidden px-4 pt-2 space-y-3.5">
+        <div>
+          <h2 class="text-lg font-black text-paddyDark">商品優惠券包</h2>
+          <p class="text-xs text-muted">單盤折價與套餐折扣券，結帳出示條碼直接折抵</p>
+        </div>
+
+        <!-- 子頁籤切換：我的票券夾 / 領取更多優惠 -->
+        <div class="grid grid-cols-2 bg-white p-1 rounded-2xl border border-paddy/10">
+          <button id="subtab-my-coupons" onclick="switchCouponView('mine')" class="py-2 rounded-xl text-xs font-bold bg-paddy text-white transition">
+            我的票券夾 (<span id="my-coupon-count">3</span>)
+          </button>
+          <button id="subtab-get-coupons" onclick="switchCouponView('store')" class="py-2 rounded-xl text-xs font-bold text-muted hover:text-ink transition">
+            領取 / 兌換優惠券
+          </button>
+        </div>
+
+        <!-- 我的票券夾列表 -->
+        <div id="coupon-mine-list" class="space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+
+        <!-- 可領取優惠券列表 -->
+        <div id="coupon-store-list" class="hidden space-y-2.5">
+          <!-- 由 JS 動態渲染 -->
+        </div>
+      </section>
+
+      <!-- ==================== 6. 會員 & 內部郵箱 (MEMBER & FEEDBACK) ==================== -->
+      <section id="tab-member" class="tab-panel hidden px-4 pt-2 space-y-4">
+        <!-- 頂部標題 + 演示用未登入切換開關 -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-black text-paddyDark">會員中心 & 內部郵箱</h2>
+            <p class="text-xs text-muted">集點換折抵、雙向意見回饋管道</p>
+          </div>
+          <button onclick="openRegisterModal()" class="text-[11px] font-bold bg-white border border-paddy/20 text-paddyDark px-2.5 py-1.5 rounded-xl hover:bg-paddyLight transition">
+            演示新客註冊
+          </button>
+        </div>
+
+        <!-- 會員識別與點數卡 -->
+        <div class="bg-gradient-to-br from-paddyDark to-paddy text-white rounded-3xl p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl bg-vitality text-white font-black text-lg flex items-center justify-center shadow">米</div>
+              <div>
+                <div class="font-bold text-sm flex items-center gap-1.5">
+                  <span>陳同學（在地米友）</span>
+                  <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">初階小農友</span>
+                </div>
+                <div class="text-[11px] text-white/75 font-display">ID: RMD-20261129</div>
+              </div>
+            </div>
+            <button onclick="openMemberBarcode()" class="bg-white/15 hover:bg-white/25 p-2 rounded-xl transition">
+              <i data-lucide="qr-code" class="w-5 h-5"></i>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <div class="text-[11px] text-white/75">可用揉米點數</div>
+              <div class="font-display text-xl font-black text-amber-300 mt-0.5"><span id="member-points">125</span> <span class="text-xs font-normal text-white">點</span></div>
+              <div class="text-[10px] text-white/70">10 點可折抵 10 元餐費</div>
+            </div>
+            <div class="bg-white/10 rounded-2xl p-2.5">
+              <div class="text-[11px] text-white/75">實體店洞洞樂進度</div>
+              <div class="font-display text-xl font-black mt-0.5">8 <span class="text-xs font-normal text-white/80">/ 10 盤</span></div>
+              <div class="text-[10px] text-amber-200">滿10盤限店內實體抽獎</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 四、回饋機制：APP 內部郵箱（顧客與我們雙向溝通） -->
+        <div class="bg-white rounded-3xl p-4 border border-paddy/10 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-black text-paddyDark flex items-center gap-1.5">
+              <i data-lucide="mail" class="w-4 h-4 text-vitality"></i>
+              <span>內部郵箱（顧客意見回饋）</span>
+            </h3>
+            <span class="text-[10px] font-bold bg-vitalityLight text-vitality px-2 py-0.5 rounded-full">送出回饋 +10 點</span>
+          </div>
+          <p class="text-[11px] text-muted leading-relaxed">
+            對餐點口味、店內服務有建議，或想推薦家鄉小農食材？直接寫信給我們，店長將於 24 小時內回覆至您的郵箱！
+          </p>
+
+          <!-- 寫信表單 -->
+          <div class="space-y-2 bg-rice p-3 rounded-2xl">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="mail-branch" class="bg-white text-xs font-bold px-2.5 py-2 rounded-xl border border-paddy/15">
+                <option>台北公館台大店</option>
+                <option>新竹巨城中央店</option>
+                <option>台中一中育才店</option>
+              </select>
+              <select id="mail-topic" class="bg-white text-xs font-bold px-2.5 py-2 rounded-xl border border-paddy/15">
+                <option>餐點口味建議</option>
+                <option>推薦家鄉小農食材</option>
+                <option>店內服務與環境</option>
+                <option>App 功能許願</option>
+              </select>
+            </div>
+            <textarea id="mail-content" rows="2" placeholder="輸入想跟揉米道說的話（例如：希望下個月推出屏東洋蔥或花蓮剝皮辣椒壽司！）" class="w-full bg-white text-xs p-2.5 rounded-xl border border-paddy/15 focus:outline-none focus:border-paddy"></textarea>
+            <button onclick="sendFeedbackMail()" class="w-full bg-paddy hover:bg-paddyDark text-white font-bold text-xs py-2.5 rounded-xl transition flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              <span>發送至揉米道內部郵箱</span>
+            </button>
+          </div>
+
+          <!-- 歷史信件與店長回覆紀錄 -->
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-bold text-ink">我的信件與回覆紀錄</div>
+            <div id="mailbox-history" class="space-y-2">
+              <!-- 預設一則已回覆範例，讓畫面一打開就有雙向溝通實績 -->
+              <div class="border border-paddy/15 rounded-2xl p-3 space-y-1.5 bg-white">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold text-paddyDark">【推薦家鄉小農食材】台北公館店</span>
+                  <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">店長已回覆</span>
+                </div>
+                <p class="text-xs text-ink">希望可以跟苗栗大湖或公館的紅棗／芋頭小農合作推出甜點壽司！</p>
+                <div class="bg-paddyLight/70 rounded-xl p-2.5 text-[11px] text-paddyDark">
+                  <span class="font-bold">揉米道團隊回覆：</span>感謝米友提案！我們已將苗栗公館芋頭列入下季研發清單，送上 10 點揉米點數感謝支持～
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 底部 5 大主導覽列 -->
+    <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-paddy/10 px-2 pt-2 pb-5 flex items-center justify-around z-30">
+      <button onclick="switchTab('home')" data-nav="home" class="nav-item flex flex-col items-center gap-0.5 text-paddy font-bold w-14">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span class="text-[10px]">首頁</span>
+      </button>
+      <button onclick="switchTab('menu', '全部')" data-nav="menu" class="nav-item flex flex-col items-center gap-0.5 text-muted hover:text-paddy w-14">
+        <i data-lucide="utensils" class="w-5 h-5"></i>
+        <span class="text-[10px]">菜單</span>
+      </button>
+      <button onclick="switchTab('booking')" data-nav="booking" class="nav-item flex flex-col items-center gap-0.5 text-muted hover:text-paddy w-14">
+        <i data-lucide="calendar-clock" class="w-5 h-5"></i>
+        <span class="text-[10px]">訂位</span>
+      </button>
+      <button onclick="switchTab('grab')" data-nav="grab" class="nav-item flex flex-col items-center gap-0.5 text-muted hover:text-paddy w-14">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span class="text-[10px]">隨手取</span>
+      </button>
+      <button onclick="switchTab('member')" data-nav="member" class="nav-item flex flex-col items-center gap-0.5 text-muted hover:text-paddy w-14">
+        <i data-lucide="user-check" class="w-5 h-5"></i>
+        <span class="text-[10px]">會員郵箱</span>
+      </button>
+    </nav>
+
+    <!-- ==================== 彈窗 1：會員條碼 / 優惠券條碼 ==================== -->
+    <div id="barcode-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-40 flex items-center justify-center p-5">
+      <div class="bg-white w-full rounded-3xl p-5 text-center space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span id="barcode-badge" class="text-[10px] font-bold bg-paddyLight text-paddy px-2.5 py-0.5 rounded-full">會員集點條碼</span>
+          <button onclick="closeModal('barcode-modal')" class="p-1 rounded-full hover:bg-rice"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <h3 id="barcode-title" class="text-base font-black text-ink">陳同學｜揉米道會員碼</h3>
+        <p id="barcode-desc" class="text-xs text-muted">結帳時出示此條碼，自動累積消費點數與店內洞洞樂盤數</p>
+        <!-- 模擬條碼視覺 -->
+        <div class="bg-rice rounded-2xl p-4 border border-paddy/15 flex flex-col items-center">
+          <div class="w-48 h-16 bg-[repeating-linear-gradient(90deg,#1E2923_0px,#1E2923_3px,transparent_3px,transparent_6px,#1E2923_6px,#1E2923_7px,transparent_7px,transparent_11px)]"></div>
+          <span id="barcode-code" class="font-display text-xs font-bold tracking-[0.25em] text-ink mt-2">RMD-8849-2026</span>
+        </div>
+        <button onclick="closeModal('barcode-modal')" class="w-full bg-paddy text-white font-bold text-xs py-2.5 rounded-xl">完成</button>
+      </div>
+    </div>
+
+    <!-- ==================== 彈窗 2：菜色小農產地故事小卡 ==================== -->
+    <div id="dish-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-4">
+      <div class="bg-white w-full rounded-3xl p-5 space-y-3 shadow-2xl">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div id="dish-emoji" class="w-14 h-14 rounded-2xl bg-rice flex items-center justify-center text-3xl">🍣</div>
+            <div>
+              <span id="dish-origin" class="text-[10px] font-bold bg-paddyLight text-paddy px-2 py-0.5 rounded-full">產地標籤</span>
+              <h3 id="dish-name" class="text-base font-black text-ink mt-1">菜色名稱</h3>
+              <div id="dish-price" class="font-display font-black text-vitality text-sm">$40</div>
+            </div>
+          </div>
+          <button onclick="closeModal('dish-modal')" class="p-1 rounded-full hover:bg-rice"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="bg-rice rounded-2xl p-3 text-xs text-ink leading-relaxed">
+          <div class="font-bold text-paddyDark mb-1 flex items-center gap-1">
+            <i data-lucide="sprout" class="w-3.5 h-3.5 text-paddy"></i>
+            <span>小農產地與永續亮點</span>
+          </div>
+          <p id="dish-story" class="text-muted"></p>
+        </div>
+        <button onclick="closeModal('dish-modal')" class="w-full bg-paddy text-white font-bold text-xs py-2.5 rounded-xl">知道了</button>
+      </div>
+    </div>
+
+    <!-- ==================== 彈窗 3：演示用極簡手機註冊視窗 ==================== -->
+    <div id="register-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-40 flex items-center justify-center p-5">
+      <div class="bg-white w-full rounded-3xl p-5 space-y-3.5 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <span class="text-[10px] font-bold bg-vitalityLight text-vitality px-2.5 py-0.5 rounded-full">新客極簡註冊演示</span>
+          <button onclick="closeModal('register-modal')" class="p-1 rounded-full hover:bg-rice"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div>
+          <h3 class="text-base font-black text-paddyDark">30 秒加入揉米道會員</h3>
+          <p class="text-xs text-muted mt-0.5">輸入手機號碼即領「單盤 10 元折價券」見面禮！</p>
+        </div>
+        <div class="space-y-2">
+          <input type="tel" value="0912-345-678" class="w-full bg-rice text-xs font-bold px-3 py-2.5 rounded-xl border border-paddy/15" placeholder="請輸入手機號碼" />
+          <div class="flex gap-2">
+            <input type="text" value="8492" class="flex-1 bg-rice text-xs font-bold px-3 py-2.5 rounded-xl border border-paddy/15" placeholder="簡訊驗證碼" />
+            <button type="button" onclick="showToast('已發送簡訊驗證碼！')" class="bg-paddyLight text-paddyDark font-bold text-xs px-3 rounded-xl">發送驗證碼</button>
+          </div>
+        </div>
+        <button onclick="completeDemoRegister()" class="w-full bg-vitality text-white font-bold text-xs py-3 rounded-xl shadow">完成註冊並領取 10 元折價券</button>
+      </div>
+    </div>
+
+    <!-- ==================== 彈窗 4：簡報演示小抄 ==================== -->
+    <div id="guide-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-40 flex items-center justify-center p-5">
+      <div class="bg-white w-full rounded-3xl p-5 space-y-3 shadow-2xl text-xs">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-black text-paddyDark">💡 簡報現場演示路線建議</h3>
+          <button onclick="closeModal('guide-modal')" class="p-1 rounded-full hover:bg-rice"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <ul class="space-y-2 text-muted leading-relaxed">
+          <li><strong class="text-ink">1. 首頁：</strong>展示每月一換在地主題、洞洞樂實體集盤進度（強調洞洞樂留給店內體驗）。</li>
+          <li><strong class="text-ink">2. 預覽菜單：</strong>點「熟食／非海鮮」篩選，並點擊任一道菜展示小農產地小卡。</li>
+          <li><strong class="text-ink">3. 線上訂位：</strong>演示即時候位人數與線上抽號碼牌。</li>
+          <li><strong class="text-ink">4. 隨手取：</strong>點擊「預訂快取」示範限量組合餐盒剩餘盒數即時扣減。</li>
+          <li><strong class="text-ink">5. 商品券 & 郵箱：</strong>展開 10 元折價券條碼，最後在會員郵箱送出回饋並獲得點數。</li>
+        </ul>
+        <button onclick="closeModal('guide-modal')" class="w-full bg-paddy text-white font-bold py-2.5 rounded-xl">開始演示</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ==================== 模擬資料庫 ====================
+    const menuItems = [
+      {
+        id: 0,
+        name: '炙燒雲林黑蒜旗魚肚',
+        origin: '雲林莿桐黑蒜・東港旗魚',
+        category: '季節在地限定',
+        price: 40,
+        emoji: '🍣',
+        story: '嚴選雲林發酵熟成黑蒜醬，微甜不嗆辣，搭配東港現流旗魚炙燒逼出油脂香氣，底層使用花蓮富里契作壽司米。'
+      },
+      {
+        id: 1,
+        name: '招牌花蓮米玉子燒握壽司',
+        origin: '花蓮富里米・彰化牧場蛋',
+        category: '40元超值盤',
+        price: 40,
+        emoji: '🍳',
+        story: '高 CP 值入門首選！使用人道飼養牧場雞蛋層層厚煎，口感濕潤微甜，搭配粒粒分明的花蓮在地好米。'
+      },
+      {
+        id: 2,
+        name: '台農57號蜜地瓜炙燒軍艦',
+        origin: '彰化大城地瓜（熟食）',
+        category: '熟食／非海鮮',
+        price: 40,
+        emoji: '🍠',
+        story: '專為不吃海鮮的顧客研發！綿密香甜的彰化台農 57 號黃金地瓜泥，表面微炙焦糖化，鹹甜交織超順口。'
+      },
+      {
+        id: 3,
+        name: '七股鹽烤無刺虱目魚肚貫',
+        origin: '台南七股契作漁場',
+        category: '季節在地限定',
+        price: 60,
+        emoji: '🐟',
+        story: '支持台灣在地養殖漁業，嚴選人工去刺七股虱目魚肚，薄鹽炙烤鎖住鮮甜魚油，40～60元就能品嚐產地直送美味。'
+      },
+      {
+        id: 4,
+        name: '三星蔥鹽炙燒松阪豬握壽司',
+        origin: '宜蘭三星蔥・台灣國產豬',
+        category: '熟食／非海鮮',
+        price: 60,
+        emoji: '🥓',
+        story: '不吃生食也能大滿足！脆口彈牙的國產松阪豬搭配現切宜蘭三星蔥鹽醬，香氣十足。'
+      },
+      {
+        id: 5,
+        name: '東港櫻花蝦干貝雙拼盛合',
+        origin: '屏東東港・小農紫蘇葉',
+        category: '精緻主廚推薦',
+        price: 80,
+        emoji: '🍤',
+        story: '犒賞自己的高質感選擇！酥香東港櫻花蝦軍艦搭配厚切生食級干貝，襯以在地小農新鮮紫蘇葉提香。'
+      }
+    ];
+
+    const grabPackages = [
+      {
+        id: 'g1',
+        name: '小農經典 8 貫獨享盒',
+        desc: '含炙燒黑蒜旗魚、玉子燒、七股虱目魚等 8 貫人氣組合',
+        price: 160,
+        remaining: 3,
+        tag: '學生午間熱銷'
+      },
+      {
+        id: 'g2',
+        name: '不吃海鮮・熟食滿足 8 貫盒',
+        desc: '全熟食配置！三星蔥松阪豬、蜜地瓜軍艦、厚燒玉子、豆皮壽司',
+        price: 180,
+        remaining: 2,
+        tag: '非海鮮首選'
+      },
+      {
+        id: 'g3',
+        name: '雙人高 CP 值分享 16 貫餐盒',
+        desc: '適合與朋友公園／宿舍聚餐，一次吃齊本月在地限定款',
+        price: 320,
+        remaining: 4,
+        tag: '聚餐省錢組'
+      }
+    ];
+
+    let myCoupons = [
+      { id: 'c1', title: '單盤 10 元折價券', sub: '任選 40 元以上壽司盤皆可折抵 1 盤', badge: '折 $10', expire: '2026/12/15 到期', code: 'CPN-10OFF-01' },
+      { id: 'c2', title: '指定在地套餐 85 折券', sub: '適用本月雲林黑蒜系列組合與隨手取餐盒', badge: '85 折', expire: '2026/12/20 到期', code: 'CPN-85PCT-02' },
+      { id: 'c3', title: '單盤 10 元折價券（新客禮）', sub: '不限平假日內用外帶皆可使用', badge: '折 $10', expire: '2026/12/31 到期', code: 'CPN-10OFF-03' }
+    ];
+
+    const storeCoupons = [
+      { id: 's1', title: '單盤 10 元折價券', sub: '扣 10 點揉米點數兌換，或當月活動免費領取', badge: '免費領', cost: 0 },
+      { id: 's2', title: '雙人同行整單 9 折券', sub: '18-25 歲學生／新鮮人揪團聚餐專屬優惠', badge: '9 折券', cost: 0 },
+      { id: 's3', title: '隨手取組合盒現折 20 元券', sub: '預訂限量外帶組合餐盒直接折抵', badge: '折 $20', cost: 20 }
+    ];
+
+    const queueDataByBranch = {
+      gongguan: { groups: 6, people: 14, wait: '15-20' },
+      hsinchu: { groups: 9, people: 23, wait: '25-30' },
+      taichung: { groups: 4, people: 9, wait: '10-15' }
+    };
+
+    let currentCategory = '全部';
+    let selectedTime = '18:00';
+    let memberPoints = 125;
+    let grabOrders = [];
+
+    // ==================== 頁面切換邏輯 ====================
+    function switchTab(tabName, filterCategory = null) {
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // 更新底部導覽高亮狀態
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.dataset.nav === tabName) {
+          btn.classList.remove('text-muted');
+          btn.classList.add('text-paddy', 'font-bold');
+        } else {
+          btn.classList.add('text-muted');
+          btn.classList.remove('text-paddy', 'font-bold');
+        }
+      });
+
+      if (tabName === 'menu' && filterCategory) {
+        currentCategory = filterCategory;
+        renderMenu();
+      }
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    // ==================== 菜單渲染與篩選 ====================
+    function renderMenu() {
+      const categories = ['全部', '40元超值盤', '季節在地限定', '熟食／非海鮮', '精緻主廚推薦'];
+      const filterContainer = document.getElementById('menu-filters');
+      filterContainer.innerHTML = categories.map(cat => {
+        const active = cat === currentCategory;
+        return `<button onclick="setMenuFilter('${cat}')" class="px-3 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
+          active ? 'bg-paddy text-white shadow-xs' : 'bg-white text-muted border border-paddy/10 hover:text-ink'
+        }">${cat}</button>`;
+      }).join('');
+
+      const filtered = currentCategory === '全部'
+        ? menuItems
+        : menuItems.filter(item => item.category === currentCategory);
+
+      const grid = document.getElementById('menu-grid');
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openDishModal(${item.id})" class="bg-white rounded-2xl p-3 border border-paddy/10 shadow-sm cursor-pointer hover:border-paddy transition flex flex-col justify-between">
+          <div>
+            <div class="h-20 rounded-xl bg-rice flex items-center justify-center text-4xl mb-2 relative">
+              <span>${item.emoji}</span>
+              <span class="absolute top-1.5 right-1.5 font-display font-black text-xs bg-vitality text-white px-2 py-0.5 rounded-lg">$${item.price}</span>
+            </div>
+            <span class="inline-block text-[10px] font-bold text-paddy bg-paddyLight px-1.5 py-0.5 rounded mb-1">${item.origin}</span>
+            <h4 class="font-bold text-xs text-ink leading-snug">${item.name}</h4>
+          </div>
+          <div class="mt-2 pt-1.5 border-t border-rice flex items-center justify-between text-[10px] text-muted">
+            <span>${item.category}</span>
+            <span class="text-paddy font-bold">產地故事 ›</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function setMenuFilter(cat) {
+      currentCategory = cat;
+      renderMenu();
+    }
+
+    function openDishModal(id) {
+      const dish = menuItems.find(d => d.id === id);
+      if (!dish) return;
+      document.getElementById('dish-emoji').textContent = dish.emoji;
+      document.getElementById('dish-origin').textContent = dish.origin;
+      document.getElementById('dish-name').textContent = dish.name;
+      document.getElementById('dish-price').textContent = `$${dish.price} / 盤`;
+      document.getElementById('dish-story').textContent = dish.story;
+      document.getElementById('dish-modal').classList.remove('hidden');
+    }
+
+    // ==================== 線上訂位與即時候位 ====================
+    function updateQueueStatus() {
+      const branch = document.getElementById('branch-select').value;
+      const data = queueDataByBranch[branch];
+      document.getElementById('queue-groups').textContent = data.groups;
+      document.getElementById('queue-people').textContent = data.people;
+      document.getElementById('queue-wait').textContent = data.wait;
+    }
+
+    function takeQueueNumber() {
+      const branchSelect = document.getElementById('branch-select');
+      const branchName = branchSelect.options[branchSelect.selectedIndex].text.split('（')[0];
+      const currentGroups = document.getElementById('queue-groups').textContent;
+      document.getElementById('queue-ticket-area').innerHTML = `
+        <div class="bg-white text-ink rounded-2xl p-3 flex items-center justify-between">
+          <div>
+            <div class="text-[10px] font-bold text-vitality">✓ 線上抽號成功（${branchName}）</div>
+            <div class="font-display text-lg font-black text-paddyDark">候位號碼：A-027</div>
+            <div class="text-[11px] text-muted">前方尚有 ${currentGroups} 組，快到號時 App 自動推播</div>
+          </div>
+          <button onclick="resetQueueTicket()" class="text-[11px] text-muted underline">取消</button>
+        </div>
+      `;
+      showToast('已抽取號碼牌 A-027，快到號時將通知您！');
+    }
+
+    function resetQueueTicket() {
+      document.getElementById('queue-ticket-area').innerHTML = `
+        <button onclick="takeQueueNumber()" class="w-full bg-vitality hover:bg-vitality/90 text-white font-bold text-sm py-3 rounded-2xl shadow transition flex items-center justify-center gap-1.5">
+          <span>立即線上抽號碼牌</span>
+        </button>
+      `;
+    }
+
+    function selectTimeSlot(btn, time) {
+      selectedTime = time;
+      document.querySelectorAll('.time-btn').forEach(b => {
+        b.className = 'time-btn py-2 rounded-xl text-xs font-bold border border-paddy/20 bg-rice text-ink';
+      });
+      btn.className = 'time-btn py-2 rounded-xl text-xs font-bold border-2 border-paddy bg-paddyLight text-paddyDark';
+    }
+
+    function confirmReservation() {
+      const branchSelect = document.getElementById('branch-select');
+      const branchName = branchSelect.options[branchSelect.selectedIndex].text.split('（')[0];
+      const date = document.getElementById('book-date').value;
+      const seats = document.getElementById('book-seats').value;
+      document.getElementById('reservation-detail').textContent = `${branchName}｜${date} ${selectedTime}｜${seats}`;
+      document.getElementById('reservation-card').classList.remove('hidden');
+      showToast('訂位成功！已產生電子訂位憑證');
+    }
+
+    // ==================== 隨手取（限量套餐組合餐盒） ====================
+    function renderGrabList() {
+      const container = document.getElementById('grab-list');
+      container.innerHTML = grabPackages.map(pkg => {
+        const soldOut = pkg.remaining <= 0;
+        return `
+          <div class="bg-white rounded-2xl p-3.5 border border-paddy/10 shadow-sm space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-bold bg-paddyLight text-paddy px-2 py-0.5 rounded-md">${pkg.tag}</span>
+                  <span class="text-[10px] font-bold ${soldOut ? 'bg-gray-200 text-gray-500' : 'bg-vitalityLight text-vitality'} px-2 py-0.5 rounded-md">
+                    ${soldOut ? '今日已訂完' : `目前剩餘：${pkg.remaining} 盒`}
+                  </span>
+                </div>
+                <h4 class="font-bold text-sm text-ink mt-1.5">${pkg.name}</h4>
+                <p class="text-[11px] text-muted mt-0.5 leading-snug">${pkg.desc}</p>
+              </div>
+              <div class="font-display font-black text-base text-vitality shrink-0">$${pkg.price}</div>
+            </div>
+            <button onclick="reserveGrabBox('${pkg.id}')" ${soldOut ? 'disabled' : ''} class="w-full py-2.5 rounded-xl text-xs font-bold transition ${
+              soldOut
+                ? 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                : 'bg-paddy hover:bg-paddyDark text-white shadow-xs'
+            }">
+              ${soldOut ? '已全數預訂' : '預訂限量快取餐盒'}
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function reserveGrabBox(id) {
+      const pkg = grabPackages.find(p => p.id === id);
+      if (!pkg || pkg.remaining <= 0) return;
+      pkg.remaining -= 1;
+      const pickupTime = document.getElementById('pickup-time').value;
+      grabOrders.push({ name: pkg.name, price: pkg.price, time: pickupTime, code: 'G-' + Math.floor(100 + Math.random() * 900) });
+      renderGrabList();
+      renderGrabOrders();
+      showToast(`已預訂「${pkg.name}」，剩餘 ${pkg.remaining} 盒！`);
+    }
+
+    function renderGrabOrders() {
+      const box = document.getElementById('my-grab-orders');
+      const list = document.getElementById('grab-order-items');
+      if (grabOrders.length === 0) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      list.innerHTML = grabOrders.map(o => `
+        <div class="bg-white/10 rounded-xl px-3 py-2 flex items-center justify-between">
+          <div>
+            <div class="font-bold">${o.name}</div>
+            <div class="text-[10px] text-white/75">${o.time}</div>
+          </div>
+          <span class="font-display font-black text-amber-300">${o.code}</span>
+        </div>
+      `).join('');
+    }
+
+    // ==================== 商品券（折價/折扣券） ====================
+    function renderCoupons() {
+      document.getElementById('my-coupon-count').textContent = myCoupons.length;
+      document.getElementById('home-coupon-badge').textContent = myCoupons.length;
+
+      const mineContainer = document.getElementById('coupon-mine-list');
+      mineContainer.innerHTML = myCoupons.map(c => `
+        <div class="relative bg-white rounded-2xl p-3.5 border border-paddy/15 shadow-sm flex items-center justify-between gap-3 overflow-hidden">
+          <div class="ticket-notch-left"></div>
+          <div class="ticket-notch-right"></div>
+          <div class="pl-2">
+            <span class="inline-block text-[10px] font-black bg-vitality text-white px-2 py-0.5 rounded-md mb-1">${c.badge}</span>
+            <h4 class="font-bold text-sm text-ink">${c.title}</h4>
+            <p class="text-[11px] text-muted mt-0.5">${c.sub}</p>
+            <div class="text-[10px] text-paddy font-medium mt-1">${c.expire}</div>
+          </div>
+          <button onclick="openCouponBarcode('${c.title}', '${c.code}')" class="shrink-0 bg-paddyLight hover:bg-paddy hover:text-white text-paddyDark font-bold text-xs px-3 py-2.5 rounded-xl transition">
+            使用條碼
+          </button>
+        </div>
+      `).join('');
+
+      const storeContainer = document.getElementById('coupon-store-list');
+      storeContainer.innerHTML = storeCoupons.map(s => `
+        <div class="bg-white rounded-2xl p-3.5 border border-paddy/15 shadow-sm flex items-center justify-between gap-3">
+          <div>
+            <span class="inline-block text-[10px] font-black bg-amber-100 text-amber-800 px-2 py-0.5 rounded-md mb-1">${s.badge}</span>
+            <h4 class="font-bold text-sm text-ink">${s.title}</h4>
+            <p class="text-[11px] text-muted mt-0.5">${s.sub}</p>
+          </div>
+          <button onclick="claimStoreCoupon('${s.id}')" class="shrink-0 bg-vitality hover:bg-vitality/90 text-white font-bold text-xs px-3 py-2.5 rounded-xl shadow-xs transition">
+            ${s.cost > 0 ? `${s.cost}點兌換` : '立即領取'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function switchCouponView(view) {
+      const btnMine = document.getElementById('subtab-my-coupons');
+      const btnStore = document.getElementById('subtab-get-coupons');
+      const listMine = document.getElementById('coupon-mine-list');
+      const listStore = document.getElementById('coupon-store-list');
+
+      if (view === 'mine') {
+        btnMine.className = 'py-2 rounded-xl text-xs font-bold bg-paddy text-white transition';
+        btnStore.className = 'py-2 rounded-xl text-xs font-bold text-muted hover:text-ink transition';
+        listMine.classList.remove('hidden');
+        listStore.classList.add('hidden');
+      } else {
+        btnStore.className = 'py-2 rounded-xl text-xs font-bold bg-paddy text-white transition';
+        btnMine.className = 'py-2 rounded-xl text-xs font-bold text-muted hover:text-ink transition';
+        listStore.classList.remove('hidden');
+        listMine.classList.add('hidden');
+      }
+    }
+
+    function claimStoreCoupon(id) {
+      const item = storeCoupons.find(s => s.id === id);
+      if (!item) return;
+      if (item.cost > 0) {
+        if (memberPoints < item.cost) {
+          showToast('揉米點數不足喔！');
+          return;
+        }
+        memberPoints -= item.cost;
+        document.getElementById('member-points').textContent = memberPoints;
+      }
+      myCoupons.unshift({
+        id: 'c-' + Date.now(),
+        title: item.title,
+        sub: item.sub,
+        badge: item.badge,
+        expire: '2026/12/31 到期',
+        code: 'CPN-NEW-' + Math.floor(100 + Math.random() * 899)
+      });
+      renderCoupons();
+      switchCouponView('mine');
+      showToast(`已成功領取「${item.title}」！`);
+    }
+
+    // ==================== 條碼彈窗控制 ====================
+    function openMemberBarcode() {
+      document.getElementById('barcode-badge').textContent = '會員集點條碼';
+      document.getElementById('barcode-title').textContent = '陳同學｜揉米道會員碼';
+      document.getElementById('barcode-desc').textContent = '結帳時出示此條碼，自動累積消費點數與實體店內洞洞樂盤數';
+      document.getElementById('barcode-code').textContent = 'RMD-8849-2026';
+      document.getElementById('barcode-modal').classList.remove('hidden');
+    }
+
+    function openCouponBarcode(title, code) {
+      document.getElementById('barcode-badge').textContent = '商品優惠券核銷';
+      document.getElementById('barcode-title').textContent = title;
+      document.getElementById('barcode-desc').textContent = '結帳時請店員掃描此條碼，即可立即折抵餐費';
+      document.getElementById('barcode-code').textContent = code;
+      document.getElementById('barcode-modal').classList.remove('hidden');
+    }
+
+    function closeModal(modalId) {
+      document.getElementById(modalId).classList.add('hidden');
+    }
+
+    // ==================== 四、回饋機制：內部郵箱發送 ====================
+    function sendFeedbackMail() {
+      const branch = document.getElementById('mail-branch').value;
+      const topic = document.getElementById('mail-topic').value;
+      const content = document.getElementById('mail-content').value.trim();
+
+      if (!content) {
+        showToast('請先輸入想回饋的內容喔！');
+        return;
+      }
+
+      const history = document.getElementById('mailbox-history');
+      const newCard = document.createElement('div');
+      newCard.className = 'border border-vitality/30 rounded-2xl p-3 space-y-1.5 bg-vitalityLight/30';
+      newCard.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-bold text-paddyDark">【${topic}】${branch}</span>
+          <span class="text-[10px] font-bold bg-vitality text-white px-2 py-0.5 rounded-full">剛送出・審核回覆中</span>
+        </div>
+        <p class="text-xs text-ink">${content}</p>
+      `;
+      history.prepend(newCard);
+
+      document.getElementById('mail-content').value = '';
+      memberPoints += 10;
+      document.getElementById('member-points').textContent = memberPoints;
+      showToast('回饋已發送至內部郵箱！贈送 10 點揉米點數');
+    }
+
+    // ==================== 演示註冊與輔助功能 ====================
+    function openRegisterModal() {
+      document.getElementById('register-modal').classList.remove('hidden');
+    }
+
+    function completeDemoRegister() {
+      closeModal('register-modal');
+      myCoupons.unshift({
+        id: 'c-reg-' + Date.now(),
+        title: '單盤 10 元折價券（註冊見面禮）',
+        sub: '歡迎加入揉米道！單筆消費滿 2 盤即可折抵',
+        badge: '折 $10',
+        expire: '2026/12/31 到期',
+        code: 'CPN-WELCOME-10'
+      });
+      renderCoupons();
+      showToast('演示註冊成功！已自動發送 10 元折價券至票券夾');
+    }
+
+    function openDemoGuide() {
+      document.getElementById('guide-modal').classList.remove('hidden');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = msg;
+      box.classList.remove('opacity-0', '-translate-y-3');
+      box.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('opacity-0', '-translate-y-3');
+        box.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // 初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      renderMenu();
+      renderGrabList();
+      renderCoupons();
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
