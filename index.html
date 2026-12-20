@@ -31,1730 +31,454 @@
       --bottom-nav-h: 68px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      min-height: 100vh;
-      background-color: var(--bg-apricot);
-      color: var(--ink-main);
+      width: 100%; min-height: 100vh;
+      background-color: var(--bg-apricot); color: var(--ink-main);
       font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
+      line-height: 1.55; overflow-x: hidden;
     }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
 
-    button, input, select, textarea {
-      font-family: inherit;
-      color: inherit;
-    }
-
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-    }
-
-    /* ========== Top Header (Compact, zero wrap at 390px) ========== */
+    /* ========== Top Header ========== */
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      height: var(--header-h);
-      background: rgba(245, 239, 228, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border-warm);
-      display: flex;
-      align-items: center;
+      position: sticky; top: 0; z-index: 100; height: var(--header-h);
+      background: rgba(245, 239, 228, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-warm); display: flex; align-items: center;
     }
-
     .header-inner {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: nowrap;
+      width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: nowrap;
     }
+    .brand-mark { display: flex; align-items: center; gap: 8px; min-width: 0; flex-shrink: 0; text-align: left; }
+    .brand-logo-svg { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text-wrap { display: flex; flex-direction: column; justify-content: center; white-space: nowrap; }
+    .brand-name { font-size: 15px; font-weight: 800; color: var(--deep-green); letter-spacing: 0.03em; line-height: 1.2; }
+    .brand-sub { font-size: 11px; font-weight: 600; color: var(--ink-muted); line-height: 1.2; }
 
-    .brand-mark {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      flex-shrink: 0;
-      text-align: left;
-    }
-
-    .brand-logo-svg {
-      width: 34px;
-      height: 34px;
-      flex-shrink: 0;
-    }
-
-    .brand-text-wrap {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      white-space: nowrap;
-    }
-
-    .brand-name {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--deep-green);
-      letter-spacing: 0.03em;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      letter-spacing: 0.01em;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    /* Desktop Top Navigation (hidden on mobile portrait) */
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .desktop-nav { display: none; align-items: center; gap: 6px; }
     .desktop-nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      transition: all 0.2s ease;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; color: var(--ink-muted); transition: all 0.2s ease; white-space: nowrap;
     }
+    .desktop-nav-btn:hover { background: var(--wheat-light); color: var(--deep-green); }
+    .desktop-nav-btn.active { background: var(--deep-green); color: var(--bg-apricot); }
+    .nav-badge-dot, .header-mail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--terracotta); display: inline-block; flex-shrink: 0; }
+    .nav-badge-dot.hidden, .header-mail-dot.hidden { display: none; }
 
-    .desktop-nav-btn:hover {
-      background: var(--wheat-light);
-      color: var(--deep-green);
-    }
-
-    .desktop-nav-btn.active {
-      background: var(--deep-green);
-      color: var(--bg-apricot);
-    }
-
-    .desktop-nav-btn .nav-badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      display: inline-block;
-    }
-
-    .desktop-nav-btn .nav-badge-dot.hidden {
-      display: none;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
+    .header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap; }
     .header-line-pill {
-      display: none;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--sage-green);
-      color: var(--deep-green);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+      display: none; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: var(--sage-green); color: var(--deep-green); font-size: 12px; font-weight: 700;
     }
-
     .header-pt-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px;
+      background: var(--wheat-yellow); color: var(--deep-green); font-size: 12px; font-weight: 700;
       border: 1px solid rgba(35, 66, 50, 0.14);
-      transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    .header-pt-btn:hover {
-      background: #dfc78c;
-    }
+    /* ========== Main Viewport ========== */
+    .app-main { width: 100%; max-width: 1280px; margin: 0 auto; padding: 16px 14px calc(var(--bottom-nav-h) + 28px); }
+    .tab-panel { display: none; animation: fadeSlide 0.24s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeSlide { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
-    .header-mail-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      flex-shrink: 0;
-    }
-
-    .header-mail-dot.hidden {
-      display: none;
-    }
-
-    /* ========== Main Viewport Container ========== */
-    .app-main {
-      width: 100%;
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 16px 14px calc(var(--bottom-nav-h) + 28px);
-    }
-
-    .tab-panel {
-      display: none;
-      animation: fadeSlide 0.24s ease;
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(6px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    /* ========== Bottom Navigation (Mobile Portrait) ========== */
+    /* ========== Bottom Nav ========== */
     .bottom-nav {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 100;
-      height: var(--bottom-nav-h);
-      background: rgba(255, 253, 249, 0.96);
-      backdrop-filter: blur(12px);
-      border-top: 1px solid var(--border-warm);
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; height: var(--bottom-nav-h);
+      background: rgba(255, 253, 249, 0.96); backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-warm); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
       padding: 4px 4px env(safe-area-inset-bottom, 4px);
     }
-
     .bottom-nav-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      color: var(--ink-muted);
-      border-radius: 12px;
-      transition: all 0.18s ease;
-      min-width: 0;
-      padding: 4px 2px;
+      position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; color: var(--ink-muted); border-radius: 12px; min-width: 0; padding: 4px 2px;
     }
-
-    .bottom-nav-btn svg {
-      width: 21px;
-      height: 21px;
-      stroke-width: 1.9;
-      flex-shrink: 0;
-    }
-
-    .bottom-nav-btn span {
-      font-size: 11px;
-      font-weight: 600;
-      line-height: 1.15;
-      white-space: nowrap;
-    }
-
-    .bottom-nav-btn.active {
-      color: var(--deep-green);
-      background: rgba(201, 214, 197, 0.42);
-    }
-
-    .bottom-nav-btn.active svg {
-      color: var(--terracotta);
-    }
-
+    .bottom-nav-btn svg { width: 21px; height: 21px; stroke-width: 1.9; flex-shrink: 0; }
+    .bottom-nav-btn span { font-size: 11px; font-weight: 600; line-height: 1.15; white-space: nowrap; }
+    .bottom-nav-btn.active { color: var(--deep-green); background: rgba(201, 214, 197, 0.42); }
+    .bottom-nav-btn.active svg { color: var(--terracotta); }
     .bottom-nav-dot {
-      position: absolute;
-      top: 7px;
-      right: calc(50% - 15px);
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--terracotta);
-      border: 1.5px solid #fff;
+      position: absolute; top: 7px; right: calc(50% - 15px); width: 7px; height: 7px;
+      border-radius: 50%; background: var(--terracotta); border: 1.5px solid #fff;
     }
+    .bottom-nav-dot.hidden { display: none; }
 
-    .bottom-nav-dot.hidden {
-      display: none;
-    }
-
-    /* ========== Tab 1: Home Explore ========== */
-    .hero-banner {
-      position: relative;
-      background: linear-gradient(135deg, #234232 0%, #2b513d 62%, #1d3729 100%);
-      color: var(--bg-apricot);
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-      align-items: center;
-    }
-
-    .hero-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(230, 211, 163, 0.18);
-      border: 1px solid rgba(230, 211, 163, 0.42);
-      color: var(--wheat-yellow);
-      padding: 5px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      margin-bottom: 12px;
-    }
-
-    .hero-title {
-      font-size: clamp(22px, 4vw, 34px);
-      font-weight: 800;
-      line-height: 1.28;
-      color: #FFFDF8;
-      margin-bottom: 10px;
-      letter-spacing: 0.02em;
-    }
-
-    .hero-title .accent {
-      color: var(--wheat-yellow);
-    }
-
-    .hero-desc {
-      font-size: 14px;
-      color: rgba(245, 239, 228, 0.88);
-      max-width: 600px;
-      margin-bottom: 18px;
-    }
-
-    .hero-cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
+    /* ========== Shared Buttons & Cards ========== */
     .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      transition: background 0.18s ease, transform 0.15s ease;
-      box-shadow: 0 6px 16px rgba(217, 83, 47, 0.28);
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px;
+      border-radius: 999px; background: var(--terracotta); color: #fff; font-size: 14px; font-weight: 700;
+      box-shadow: 0 6px 16px rgba(217, 83, 47, 0.28); transition: background 0.18s ease, transform 0.15s ease;
     }
-
-    .btn-primary:hover {
-      background: var(--terracotta-hover);
-      transform: translateY(-1px);
-    }
-
+    .btn-primary:hover { background: var(--terracotta-hover); transform: translateY(-1px); }
     .btn-secondary-light {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: rgba(245, 239, 228, 0.13);
-      border: 1px solid rgba(230, 211, 163, 0.45);
-      color: var(--wheat-yellow);
-      font-size: 14px;
-      font-weight: 700;
-      transition: background 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px;
+      border-radius: 999px; background: rgba(245, 239, 228, 0.13); border: 1px solid rgba(230, 211, 163, 0.45);
+      color: var(--wheat-yellow); font-size: 14px; font-weight: 700;
     }
-
-    .btn-secondary-light:hover {
-      background: rgba(245, 239, 228, 0.22);
-    }
-
-    .hero-art {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .hero-art svg {
-      width: 100%;
-      max-width: 320px;
-      height: auto;
-    }
-
-    /* Quick Action Cards directly below Hero Banner */
-    .quick-cards-section {
-      margin-top: 18px;
-    }
-
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-    }
-
-    .quick-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
-      text-align: left;
-      box-shadow: var(--shadow-soft);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-    }
-
-    .quick-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--deep-green);
-    }
-
-    .quick-card-top {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .quick-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .quick-icon-box.sage {
-      background: var(--sage-soft);
-      color: var(--deep-green);
-    }
-
-    .quick-icon-box.wheat {
-      background: var(--wheat-light);
-      color: var(--deep-green);
-    }
-
-    .quick-icon-box.terra {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .quick-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-
-    .quick-tag.live {
-      background: var(--sage-green);
-      color: var(--deep-green);
-    }
-
-    .quick-tag.hot {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .quick-tag.warm {
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-    }
-
-    .quick-card-title {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 3px;
-    }
-
-    .quick-card-meta {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      line-height: 1.4;
-    }
-
-    .quick-card-action {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--terracotta);
-      margin-top: 2px;
-    }
-
-    /* Valley Route Corridor Strip (Regional Regeneration Storyline) */
-    .valley-corridor {
-      margin-top: 18px;
-      background: linear-gradient(180deg, #FAF5EA 0%, #F2EAD9 100%);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 18px 16px;
-    }
-
-    .corridor-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .corridor-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--deep-green);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .corridor-badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--deep-green);
-      background: var(--wheat-yellow);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .corridor-stops {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .corridor-stop {
-      background: rgba(255, 253, 249, 0.85);
-      border: 1px solid var(--border-warm);
-      border-radius: 12px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-
-    .stop-km {
-      background: var(--deep-green);
-      color: var(--wheat-yellow);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      white-space: nowrap;
-      margin-top: 2px;
-    }
-
-    .stop-km.future {
-      background: var(--terracotta);
-      color: #fff;
-    }
-
-    .stop-info h4 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--deep-green);
-      margin-bottom: 2px;
-    }
-
-    .stop-info p {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    /* ========== Common Section Headings ========== */
-    .section-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .section-head h2 {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--deep-green);
-      letter-spacing: 0.02em;
-    }
-
-    .section-head p {
-      font-size: 13.5px;
-      color: var(--ink-muted);
-    }
-
-    /* ========== Tab 2: Origin Menu ========== */
-    .filter-bar {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 16px;
-      scrollbar-width: none;
-    }
-
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-chip {
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: var(--card-bg);
-      border: 1px solid var(--border-warm);
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      white-space: nowrap;
-      transition: all 0.18s ease;
-    }
-
-    .filter-chip:hover {
-      border-color: var(--deep-green);
-      color: var(--deep-green);
-    }
-
-    .filter-chip.active {
-      background: var(--deep-green);
-      border-color: var(--deep-green);
-      color: var(--bg-apricot);
-      box-shadow: 0 4px 12px rgba(35, 66, 50, 0.18);
-    }
-
-    .menu-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .menu-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      box-shadow: var(--shadow-soft);
-      display: flex;
-      flex-direction: column;
-      cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-    }
-
-    .menu-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: var(--deep-green);
-    }
-
-    .menu-art-wrap {
-      position: relative;
-      height: 176px;
-      background: linear-gradient(145deg, #F3EAD8 0%, #E7DBC1 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      border-bottom: 1px solid var(--border-warm);
-    }
-
-    .menu-art-wrap svg {
-      width: 100%;
-      max-width: 220px;
-      height: 144px;
-    }
-
-    .menu-badges {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-
-    .badge-popular {
-      background: var(--terracotta);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .badge-origin {
-      background: rgba(35, 66, 50, 0.9);
-      color: var(--wheat-yellow);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-    }
-
-    .menu-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-
-    .menu-title-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .menu-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--deep-green);
-    }
-
-    .menu-price {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--terracotta);
-      white-space: nowrap;
-    }
-
-    .menu-summary {
-      font-size: 13px;
-      color: var(--ink-muted);
-      flex: 1;
-    }
-
-    .menu-origin-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
-    }
-
-    .origin-pill {
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--sage-soft);
-      color: var(--deep-green);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    .menu-footer-link {
-      margin-top: 6px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border-warm);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--deep-green);
-    }
-
-    .menu-footer-link span:last-child {
-      color: var(--terracotta);
-    }
-
-    /* ========== Modal for Origin Story ========== */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(24, 42, 33, 0.58);
-      backdrop-filter: blur(4px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal-dialog {
-      width: 100%;
-      max-width: 560px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card-bg);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-lg);
-      box-shadow: 0 24px 60px rgba(20, 38, 28, 0.32);
-      animation: fadeSlide 0.2s ease;
-    }
-
-    .modal-art-header {
-      position: relative;
-      background: linear-gradient(145deg, #234232 0%, #2f5742 100%);
-      padding: 22px 20px 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      color: var(--bg-apricot);
-    }
-
-    .modal-close-btn {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: rgba(245, 239, 228, 0.16);
-      color: var(--bg-apricot);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.18s ease;
-    }
-
-    .modal-close-btn:hover {
-      background: rgba(245, 239, 228, 0.3);
-    }
-
-    .modal-svg-slot {
-      width: 190px;
-      height: 125px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .modal-svg-slot svg {
-      width: 100%;
-      height: 100%;
-    }
-
-    .modal-content {
-      padding: 20px;
-    }
-
-    .modal-title-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
-    }
-
-    .modal-title {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--deep-green);
-    }
-
-    .modal-price {
-      font-size: 19px;
-      font-weight: 800;
-      color: var(--terracotta);
-    }
-
-    .modal-desc {
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 16px;
-    }
-
-    .story-box {
-      background: var(--bg-apricot);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-bottom: 14px;
-    }
-
-    .story-box-title {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .story-item {
-      padding: 9px 0;
-      border-top: 1px dashed var(--border-warm);
-    }
-
-    .story-item:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .story-item-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 3px;
-    }
-
-    .story-item-name {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--deep-green);
-    }
-
-    .story-item-km {
-      font-size: 11.5px;
-      font-weight: 700;
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .story-item p {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
-    .modal-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      min-width: 140px;
-    }
-
     .btn-outline-green {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 11px 16px;
-      border-radius: 999px;
-      border: 1.5px solid var(--deep-green);
-      color: var(--deep-green);
-      font-size: 14px;
-      font-weight: 700;
-      background: transparent;
-      transition: background 0.18s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 16px;
+      border-radius: 999px; border: 1.5px solid var(--deep-green); color: var(--deep-green);
+      font-size: 14px; font-weight: 700; background: transparent;
     }
-
-    .btn-outline-green:hover {
-      background: var(--sage-soft);
-    }
-
-    /* ========== Tab 3: Online Booking ========== */
-    .two-col-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
     .panel-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      box-shadow: var(--shadow-soft);
+      background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: var(--radius-lg);
+      padding: 20px 18px; box-shadow: var(--shadow-soft);
     }
+    .section-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 10px; margin-bottom: 16px; }
+    .section-head h2 { font-size: 22px; font-weight: 800; color: var(--deep-green); }
+    .section-head p { font-size: 13.5px; color: var(--ink-muted); }
 
-    .form-group {
-      margin-bottom: 15px;
+    /* ========== Tab 1: Home ========== */
+    .hero-banner {
+      background: linear-gradient(135deg, #234232 0%, #2b513d 62%, #1d3729 100%);
+      color: var(--bg-apricot); border-radius: var(--radius-lg); padding: 24px 20px;
+      box-shadow: var(--shadow-soft); display: grid; grid-template-columns: 1fr; gap: 20px; align-items: center;
     }
-
-    .form-label {
-      display: block;
-      font-size: 13.5px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 6px;
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 6px; background: rgba(230, 211, 163, 0.18);
+      border: 1px solid rgba(230, 211, 163, 0.42); color: var(--wheat-yellow); padding: 5px 12px;
+      border-radius: 999px; font-size: 12px; font-weight: 700; margin-bottom: 12px;
     }
+    .hero-title { font-size: clamp(22px, 4vw, 34px); font-weight: 800; line-height: 1.28; color: #FFFDF8; margin-bottom: 10px; }
+    .hero-title .accent { color: var(--wheat-yellow); }
+    .hero-desc { font-size: 14px; color: rgba(245, 239, 228, 0.88); max-width: 600px; margin-bottom: 18px; }
+    .hero-cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-art { display: flex; justify-content: center; align-items: center; }
+    .hero-art svg { width: 100%; max-width: 320px; height: auto; }
 
+    .quick-cards-section { margin-top: 18px; }
+    .quick-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .quick-card {
+      background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      padding: 16px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-align: left; box-shadow: var(--shadow-soft); transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .quick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--deep-green); }
+    .quick-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .quick-icon-box { width: 42px; height: 42px; border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 20px; }
+    .quick-icon-box.sage { background: var(--sage-soft); color: var(--deep-green); }
+    .quick-icon-box.wheat { background: var(--wheat-light); color: var(--deep-green); }
+    .quick-icon-box.terra { background: var(--terracotta-soft); color: var(--terracotta); }
+    .quick-tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .quick-tag.live { background: var(--sage-green); color: var(--deep-green); }
+    .quick-tag.hot { background: var(--terracotta-soft); color: var(--terracotta); }
+    .quick-tag.warm { background: var(--wheat-yellow); color: var(--deep-green); }
+    .quick-card-title { font-size: 16px; font-weight: 800; color: var(--deep-green); margin-bottom: 3px; }
+    .quick-card-meta { font-size: 12.5px; color: var(--ink-muted); line-height: 1.4; }
+    .quick-card-action { font-size: 12.5px; font-weight: 700; color: var(--terracotta); }
+
+    .valley-corridor {
+      margin-top: 18px; background: linear-gradient(180deg, #FAF5EA 0%, #F2EAD9 100%);
+      border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 18px 16px;
+    }
+    .corridor-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+    .corridor-title { font-size: 15px; font-weight: 800; color: var(--deep-green); display: flex; align-items: center; gap: 7px; }
+    .corridor-badge { font-size: 11.5px; font-weight: 700; color: var(--deep-green); background: var(--wheat-yellow); padding: 3px 10px; border-radius: 999px; }
+    .corridor-stops { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .corridor-stop {
+      background: rgba(255, 253, 249, 0.85); border: 1px solid var(--border-warm);
+      border-radius: 12px; padding: 12px 14px; display: flex; align-items: flex-start; gap: 10px;
+    }
+    .stop-km { background: var(--deep-green); color: var(--wheat-yellow); font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .stop-km.future { background: var(--terracotta); color: #fff; }
+    .stop-info h4 { font-size: 14px; font-weight: 700; color: var(--deep-green); margin-bottom: 2px; }
+    .stop-info p { font-size: 12.5px; color: var(--ink-muted); }
+
+    /* ========== Tab 2: Menu (Full-bleed Product Photos) ========== */
+    .filter-bar { display: flex; align-items: center; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 16px; scrollbar-width: none; }
+    .filter-bar::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      padding: 8px 16px; border-radius: 999px; background: var(--card-bg); border: 1px solid var(--border-warm);
+      font-size: 13.5px; font-weight: 700; color: var(--ink-muted); white-space: nowrap;
+    }
+    .filter-chip.active { background: var(--deep-green); border-color: var(--deep-green); color: var(--bg-apricot); }
+    .menu-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    .menu-card {
+      background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      overflow: hidden; box-shadow: var(--shadow-soft); display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .menu-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--deep-green); }
+    .menu-art-wrap {
+      position: relative; height: 186px; background: #F3EAD8;
+      overflow: hidden; padding: 0; border-bottom: 1px solid var(--border-warm);
+    }
+    .menu-art-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .menu-badges { position: absolute; top: 10px; left: 10px; z-index: 2; display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge-popular { background: var(--terracotta); color: #fff; font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+    .badge-origin { background: rgba(35, 66, 50, 0.92); color: var(--wheat-yellow); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+    .menu-body { padding: 16px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
+    .menu-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .menu-title { font-size: 17px; font-weight: 800; color: var(--deep-green); }
+    .menu-price { font-size: 17px; font-weight: 800; color: var(--terracotta); white-space: nowrap; }
+    .menu-summary { font-size: 13px; color: var(--ink-muted); flex: 1; }
+    .menu-origin-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .origin-pill { font-size: 11.5px; font-weight: 700; background: var(--sage-soft); color: var(--deep-green); padding: 3px 9px; border-radius: 6px; }
+    .menu-footer-link {
+      margin-top: 6px; padding-top: 10px; border-top: 1px dashed var(--border-warm);
+      display: flex; align-items: center; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--deep-green);
+    }
+    .menu-footer-link span:last-child { color: var(--terracotta); }
+
+    /* ========== Modal ========== */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 250; background: rgba(24, 42, 33, 0.58);
+      backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-dialog {
+      width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto;
+      background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: var(--radius-lg);
+    }
+    .modal-art-header {
+      position: relative; background: linear-gradient(145deg, #234232 0%, #2f5742 100%);
+      padding: 20px; display: flex; flex-direction: column; align-items: center;
+    }
+    .modal-close-btn {
+      position: absolute; top: 12px; right: 12px; width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(245, 239, 228, 0.2); color: var(--bg-apricot); display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .modal-svg-slot {
+      width: 100%; max-width: 320px; height: 190px; border-radius: 14px; overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+    .modal-svg-slot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .modal-content { padding: 20px; }
+    .modal-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .modal-title { font-size: 20px; font-weight: 800; color: var(--deep-green); }
+    .modal-price { font-size: 19px; font-weight: 800; color: var(--terracotta); }
+    .modal-desc { font-size: 14px; color: var(--ink-muted); margin-bottom: 16px; }
+    .story-box { background: var(--bg-apricot); border: 1px solid var(--border-warm); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; }
+    .story-box-title { font-size: 13.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 10px; }
+    .story-item { padding: 9px 0; border-top: 1px dashed var(--border-warm); }
+    .story-item:first-of-type { border-top: none; padding-top: 0; }
+    .story-item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+    .story-item-name { font-size: 13.5px; font-weight: 800; color: var(--deep-green); }
+    .story-item-km { font-size: 11.5px; font-weight: 700; background: var(--wheat-yellow); color: var(--deep-green); padding: 2px 8px; border-radius: 999px; }
+    .story-item p { font-size: 12.5px; color: var(--ink-muted); }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .modal-actions button { flex: 1; min-width: 140px; }
+
+    /* ========== Booking & Two Col ========== */
+    .two-col-layout { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: start; }
+    .form-group { margin-bottom: 15px; }
+    .form-label { display: block; font-size: 13.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 6px; }
     .form-control {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border-warm);
-      background: #FFFDFB;
-      font-size: 14.5px;
-      color: var(--ink-main);
-      transition: border-color 0.18s ease;
+      width: 100%; padding: 11px 13px; border-radius: var(--radius-sm); border: 1.5px solid var(--border-warm);
+      background: #FFFDFB; font-size: 14.5px; color: var(--ink-main);
     }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--deep-green);
-    }
-
-    .stepper-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
+    .stepper-row { display: flex; align-items: center; gap: 10px; }
     .stepper-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-warm);
-      background: var(--bg-apricot);
-      color: var(--deep-green);
-      font-size: 18px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.15s ease;
+      width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--border-warm);
+      background: var(--bg-apricot); color: var(--deep-green); font-size: 18px; font-weight: 800;
     }
-
-    .stepper-btn:hover {
-      background: var(--wheat-light);
-    }
-
     .stepper-value {
-      flex: 1;
-      text-align: center;
-      padding: 9px 12px;
-      border-radius: 10px;
-      background: var(--bg-apricot-soft);
-      border: 1px solid var(--border-warm);
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--deep-green);
+      flex: 1; text-align: center; padding: 9px 12px; border-radius: 10px;
+      background: var(--bg-apricot-soft); border: 1px solid var(--border-warm); font-size: 15px; font-weight: 800; color: var(--deep-green);
     }
-
-    .seat-options {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
-    }
-
+    .seat-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
     .seat-radio-label {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-warm);
-      background: var(--bg-apricot-soft);
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px;
+      border: 1.5px solid var(--border-warm); background: var(--bg-apricot-soft); font-size: 13px; font-weight: 700; cursor: pointer;
     }
-
-    .seat-radio-label input {
-      accent-color: var(--deep-green);
-    }
-
     .booking-confirm-card {
-      background: linear-gradient(160deg, #234232 0%, #2d533f 100%);
-      color: var(--bg-apricot);
-      border-radius: var(--radius-lg);
-      padding: 22px 18px;
-      box-shadow: var(--shadow-soft);
+      background: linear-gradient(160deg, #234232 0%, #2d533f 100%); color: var(--bg-apricot);
+      border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: var(--shadow-soft);
     }
-
-    .booking-confirm-card.hidden {
-      display: none;
-    }
-
+    .booking-confirm-card.hidden { display: none; }
     .confirm-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 11px;
-      border-radius: 999px;
-      margin-bottom: 12px;
+      display: inline-flex; align-items: center; gap: 6px; background: var(--wheat-yellow); color: var(--deep-green);
+      font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
     }
-
-    .confirm-code {
-      font-size: 24px;
-      font-weight: 900;
-      color: var(--wheat-yellow);
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
-    }
-
+    .confirm-code { font-size: 24px; font-weight: 900; color: var(--wheat-yellow); margin-bottom: 4px; }
     .confirm-detail-grid {
-      margin-top: 14px;
-      background: rgba(245, 239, 228, 0.1);
-      border: 1px solid rgba(230, 211, 163, 0.3);
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      margin-top: 14px; background: rgba(245, 239, 228, 0.1); border: 1px solid rgba(230, 211, 163, 0.3);
+      border-radius: 12px; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
+    .confirm-detail-item span { display: block; font-size: 11.5px; color: rgba(245, 239, 228, 0.72); }
+    .confirm-detail-item strong { font-size: 14.5px; color: #fff; }
+    .info-side-card { background: var(--sage-soft); border: 1px solid var(--sage-green); border-radius: var(--radius-lg); padding: 18px; }
+    .info-side-card h3 { font-size: 16px; font-weight: 800; color: var(--deep-green); margin-bottom: 8px; }
+    .info-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
 
-    .confirm-detail-item span {
-      display: block;
-      font-size: 11.5px;
-      color: rgba(245, 239, 228, 0.72);
-    }
-
-    .confirm-detail-item strong {
-      font-size: 14.5px;
-      color: #fff;
-    }
-
-    .info-side-card {
-      background: var(--sage-soft);
-      border: 1px solid var(--sage-green);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-    }
-
-    .info-side-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 8px;
-    }
-
-    .info-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 13px;
-      color: var(--ink-main);
-    }
-
-    .info-list li {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-    }
-
-    /* ========== Tab 4: Grab & Go (隨手取) ========== */
+    /* ========== Pickup ========== */
     .pickup-slot-box {
-      background: linear-gradient(135deg, #234232, #2d5540);
-      color: var(--bg-apricot);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 16px;
+      background: linear-gradient(135deg, #234232, #2d5540); color: var(--bg-apricot);
+      border-radius: var(--radius-md); padding: 16px; margin-bottom: 16px;
     }
-
-    .pickup-slot-box label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--wheat-yellow);
-      margin-bottom: 8px;
-    }
-
+    .pickup-slot-box label { display: block; font-size: 13px; font-weight: 700; color: var(--wheat-yellow); margin-bottom: 8px; }
     .pickup-select {
-      width: 100%;
-      padding: 11px 13px;
-      border-radius: 10px;
-      border: 1.5px solid var(--wheat-yellow);
-      background: var(--card-bg);
-      color: var(--deep-green);
-      font-size: 14.5px;
-      font-weight: 700;
+      width: 100%; padding: 11px 13px; border-radius: 10px; border: 1.5px solid var(--wheat-yellow);
+      background: var(--card-bg); color: var(--deep-green); font-size: 14.5px; font-weight: 700;
     }
-
-    .pickup-items-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
+    .pickup-items-list { display: flex; flex-direction: column; gap: 12px; margin-bottom: 16px; }
     .pickup-item-card {
-      background: var(--bg-apricot-soft);
-      border: 1px solid var(--border-warm);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      background: var(--bg-apricot-soft); border: 1px solid var(--border-warm); border-radius: var(--radius-md);
+      padding: 12px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .pickup-item-info {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .pickup-item-title {
-      font-size: 15.5px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 3px;
-    }
-
-    .pickup-item-sub {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .pickup-meta-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .pickup-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--terracotta);
-    }
-
-    .stock-pill {
-      font-size: 12px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: var(--sage-green);
-      color: var(--deep-green);
-    }
-
-    .stock-pill.low {
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-    }
-
-    .qty-control {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .pickup-thumb { width: 68px; height: 54px; border-radius: 10px; object-fit: cover; flex-shrink: 0; border: 1px solid var(--border-warm); }
+    .pickup-item-info { flex: 1; min-width: 160px; }
+    .pickup-item-title { font-size: 15.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 3px; }
+    .pickup-item-sub { font-size: 12.5px; color: var(--ink-muted); margin-bottom: 6px; }
+    .pickup-meta-row { display: flex; align-items: center; gap: 10px; }
+    .pickup-price { font-size: 15px; font-weight: 800; color: var(--terracotta); }
+    .stock-pill { font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--sage-green); color: var(--deep-green); }
+    .stock-pill.low { background: var(--terracotta-soft); color: var(--terracotta); }
+    .qty-control { display: flex; align-items: center; gap: 8px; }
     .qty-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1.5px solid var(--deep-green);
-      background: var(--card-bg);
-      color: var(--deep-green);
-      font-size: 17px;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px; height: 34px; border-radius: 8px; border: 1.5px solid var(--deep-green);
+      background: var(--card-bg); color: var(--deep-green); font-size: 17px; font-weight: 800;
     }
+    .qty-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+    .qty-num { min-width: 26px; text-align: center; font-size: 15px; font-weight: 800; color: var(--deep-green); }
 
-    .qty-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
+    .pickup-coupon-box {
+      background: var(--wheat-light); border: 1px dashed var(--deep-green); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px;
     }
-
-    .qty-num {
-      min-width: 26px;
-      text-align: center;
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--deep-green);
-    }
+    .pickup-coupon-box label { display: block; font-size: 12.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 6px; }
 
     .pickup-checkout-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border-warm);
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-top: 14px; border-top: 1px solid var(--border-warm);
     }
-
-    .pickup-total-text {
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
-    .pickup-total-text strong {
-      font-size: 20px;
-      color: var(--deep-green);
-      margin-left: 4px;
-    }
-
-    .orders-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
+    .pickup-total-text { font-size: 14px; color: var(--ink-muted); }
+    .pickup-total-text strong { font-size: 20px; color: var(--deep-green); margin-left: 4px; }
+    .orders-list { display: flex; flex-direction: column; gap: 12px; }
     .order-ticket {
-      background: var(--card-bg);
-      border: 1.5px solid var(--deep-green);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      box-shadow: var(--shadow-soft);
+      background: var(--card-bg); border: 1.5px solid var(--deep-green); border-radius: var(--radius-md);
+      padding: 16px; box-shadow: var(--shadow-soft);
     }
-
-    .order-ticket.cancelled {
-      border-color: var(--border-warm);
-      background: #F4EFE6;
-      opacity: 0.82;
-    }
-
-    .ticket-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .ticket-code {
-      font-size: 21px;
-      font-weight: 900;
-      color: var(--deep-green);
-      letter-spacing: 0.04em;
-    }
-
-    .ticket-status {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-    }
-
-    .ticket-status.cancelled {
-      background: #DDD5C7;
-      color: var(--ink-muted);
-    }
-
-    .ticket-slot {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: var(--terracotta);
-      margin-bottom: 8px;
-    }
-
-    .ticket-items {
-      font-size: 13px;
-      color: var(--ink-main);
-      background: var(--bg-apricot);
-      border-radius: 8px;
-      padding: 9px 11px;
-      margin-bottom: 10px;
-    }
-
-    .ticket-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .order-ticket.cancelled { border-color: var(--border-warm); background: #F4EFE6; opacity: 0.82; }
+    .ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .ticket-code { font-size: 21px; font-weight: 900; color: var(--deep-green); }
+    .ticket-status { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--wheat-yellow); color: var(--deep-green); }
+    .ticket-status.cancelled { background: #DDD5C7; color: var(--ink-muted); }
+    .ticket-slot { font-size: 13.5px; font-weight: 700; color: var(--terracotta); margin-bottom: 8px; }
+    .ticket-items { font-size: 13px; background: var(--bg-apricot); border-radius: 8px; padding: 9px 11px; margin-bottom: 10px; }
+    .ticket-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .btn-cancel-order {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1.5px solid var(--terracotta);
-      color: var(--terracotta);
-      font-size: 12.5px;
-      font-weight: 700;
-      background: #fff;
-      transition: all 0.16s ease;
+      padding: 7px 14px; border-radius: 999px; border: 1.5px solid var(--terracotta);
+      color: var(--terracotta); font-size: 12.5px; font-weight: 700; background: #fff;
     }
 
-    .btn-cancel-order:hover {
-      background: var(--terracotta);
-      color: #fff;
-    }
-
-    /* ========== Tab 5: Member Mailbox (Gamified Feedback) ========== */
+    /* ========== Tab 5: Mailbox & Coupons ========== */
     .points-hero-card {
-      background: linear-gradient(135deg, #234232 0%, #315944 100%);
-      color: var(--bg-apricot);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: var(--shadow-soft);
+      background: linear-gradient(135deg, #234232 0%, #315944 100%); color: var(--bg-apricot);
+      border-radius: var(--radius-lg); padding: 20px 18px; margin-bottom: 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
     }
-
-    .points-badge-wrap {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
+    .points-badge-wrap { display: flex; align-items: center; gap: 12px; }
     .points-medal {
-      width: 52px;
-      height: 52px;
-      border-radius: 16px;
-      background: rgba(230, 211, 163, 0.2);
-      border: 1.5px solid var(--wheat-yellow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 52px; height: 52px; border-radius: 16px; background: rgba(230, 211, 163, 0.2);
+      border: 1.5px solid var(--wheat-yellow); display: flex; align-items: center; justify-content: center; font-size: 24px;
     }
-
-    .points-label {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: var(--sage-green);
-    }
-
+    .points-label { font-size: 12.5px; font-weight: 700; color: var(--sage-green); }
     .points-balance-badge {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 6px;
-      background: var(--wheat-yellow);
-      color: var(--deep-green);
-      padding: 4px 14px;
-      border-radius: 999px;
-      font-size: 22px;
-      font-weight: 900;
-      margin-top: 4px;
+      display: inline-flex; align-items: baseline; gap: 6px; background: var(--wheat-yellow);
+      color: var(--deep-green); padding: 4px 14px; border-radius: 999px; font-size: 22px; font-weight: 900; margin-top: 4px;
       transition: transform 0.25s ease;
     }
-
-    .points-balance-badge.bump {
-      transform: scale(1.09);
-    }
-
+    .points-balance-badge.bump { transform: scale(1.09); }
     .qr-hint-note {
-      font-size: 12px;
-      color: rgba(245, 239, 228, 0.86);
-      background: rgba(245, 239, 228, 0.11);
-      border: 1px solid rgba(230, 211, 163, 0.28);
-      padding: 8px 12px;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
+      font-size: 12px; color: rgba(245, 239, 228, 0.86); background: rgba(245, 239, 228, 0.11);
+      border: 1px solid rgba(230, 211, 163, 0.28); padding: 8px 12px; border-radius: 10px;
     }
 
-    .mail-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .mail-card {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-warm);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
+    .coupon-section { margin-bottom: 20px; }
+    .coupon-section-title { font-size: 16.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 10px; }
+    .coupon-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .coupon-card {
+      background: var(--card-bg); border: 1.5px dashed var(--terracotta); border-radius: 14px;
+      padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
       box-shadow: var(--shadow-soft);
-      transition: border-color 0.2s ease;
     }
-
-    .mail-card.featured {
-      border-color: var(--deep-green);
+    .coupon-card.claimed { border-color: var(--deep-green); background: var(--sage-soft); }
+    .coupon-value { font-size: 20px; font-weight: 900; color: var(--terracotta); line-height: 1.1; white-space: nowrap; }
+    .coupon-card.claimed .coupon-value { color: var(--deep-green); }
+    .coupon-info { flex: 1; min-width: 0; }
+    .coupon-name { font-size: 14.5px; font-weight: 800; color: var(--deep-green); margin-bottom: 2px; }
+    .coupon-desc { font-size: 12px; color: var(--ink-muted); }
+    .btn-claim-coupon {
+      padding: 7px 14px; border-radius: 999px; background: var(--terracotta); color: #fff;
+      font-size: 12.5px; font-weight: 700; white-space: nowrap; flex-shrink: 0;
     }
+    .btn-claim-coupon.claimed { background: var(--deep-green); color: var(--wheat-yellow); cursor: default; }
 
+    .mail-list { display: flex; flex-direction: column; gap: 14px; }
+    .mail-card {
+      background: var(--card-bg); border: 1.5px solid var(--border-warm); border-radius: var(--radius-lg);
+      overflow: hidden; box-shadow: var(--shadow-soft);
+    }
+    .mail-card.featured { border-color: var(--deep-green); }
     .mail-header-btn {
-      width: 100%;
-      padding: 16px 18px;
-      text-align: left;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--card-bg);
-      transition: background 0.16s ease;
+      width: 100%; padding: 16px 18px; text-align: left; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px; background: var(--card-bg);
     }
-
-    .mail-header-btn:hover {
-      background: var(--bg-apricot-soft);
-    }
-
-    .mail-title-group {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-      min-width: 210px;
-    }
-
-    .mail-subject {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--deep-green);
-    }
-
-    .mail-meta {
-      font-size: 12.5px;
-      color: var(--ink-muted);
-    }
-
+    .mail-title-group { display: flex; flex-direction: column; gap: 4px; flex: 1; min-width: 210px; }
+    .mail-subject { font-size: 16px; font-weight: 800; color: var(--deep-green); }
+    .mail-meta { font-size: 12.5px; color: var(--ink-muted); }
     .mail-status-pill {
-      font-size: 12px;
-      font-weight: 800;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--terracotta-soft);
-      color: var(--terracotta);
-      white-space: nowrap;
+      font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+      background: var(--terracotta-soft); color: var(--terracotta); white-space: nowrap;
     }
-
-    .mail-status-pill.completed {
-      background: var(--sage-green);
-      color: var(--deep-green);
-    }
-
-    .mail-body {
-      display: none;
-      padding: 0 18px 20px;
-      border-top: 1px dashed var(--border-warm);
-    }
-
-    .mail-body.open {
-      display: block;
-    }
-
-    .survey-intro {
-      margin-top: 14px;
-      padding: 12px 14px;
-      background: var(--bg-apricot);
-      border-radius: 10px;
-      font-size: 13.5px;
-      color: var(--ink-main);
-    }
-
-    .survey-q {
-      margin-top: 16px;
-    }
-
-    .survey-q-title {
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--deep-green);
-      margin-bottom: 8px;
-    }
-
-    .star-rating-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .mail-status-pill.completed { background: var(--sage-green); color: var(--deep-green); }
+    .mail-body { display: none; padding: 0 18px 20px; border-top: 1px dashed var(--border-warm); }
+    .mail-body.open { display: block; }
+    .survey-intro { margin-top: 14px; padding: 12px 14px; background: var(--bg-apricot); border-radius: 10px; font-size: 13.5px; }
+    .survey-q { margin-top: 16px; }
+    .survey-q-title { font-size: 14px; font-weight: 800; color: var(--deep-green); margin-bottom: 8px; }
+    .star-rating-row { display: flex; align-items: center; gap: 8px; }
     .star-btn {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--bg-apricot);
-      border: 1.5px solid var(--border-warm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #C8BCA6;
-      transition: all 0.15s ease;
+      width: 40px; height: 40px; border-radius: 10px; background: var(--bg-apricot);
+      border: 1.5px solid var(--border-warm); display: flex; align-items: center; justify-content: center; color: #C8BCA6; font-size: 18px;
     }
-
-    .star-btn.selected {
-      background: var(--wheat-light);
-      border-color: var(--terracotta);
-      color: var(--terracotta);
-    }
-
-    .star-btn:disabled {
-      cursor: default;
-    }
-
-    .radio-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .star-btn.selected { background: var(--wheat-light); border-color: var(--terracotta); color: var(--terracotta); }
+    .radio-stack { display: flex; flex-direction: column; gap: 8px; }
     .radio-option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 10px 13px;
-      border-radius: 10px;
-      border: 1.5px solid var(--border-warm);
-      background: var(--bg-apricot-soft);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
+      display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-radius: 10px;
+      border: 1.5px solid var(--border-warm); background: var(--bg-apricot-soft); font-size: 13.5px; font-weight: 600; cursor: pointer;
     }
-
-    .radio-option:hover {
-      border-color: var(--deep-green);
-    }
-
-    .radio-option input {
-      accent-color: var(--terracotta);
-      width: 16px;
-      height: 16px;
-    }
-
-    .survey-submit-wrap {
-      margin-top: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
+    .radio-option input { accent-color: var(--terracotta); width: 16px; height: 16px; }
+    .survey-submit-wrap { margin-top: 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
     .survey-reward-banner {
-      display: none;
-      margin-top: 14px;
-      padding: 12px 14px;
-      border-radius: 10px;
-      background: var(--sage-soft);
-      border: 1px solid var(--deep-green);
-      color: var(--deep-green);
-      font-size: 13.5px;
-      font-weight: 700;
+      display: none; margin-top: 14px; padding: 12px 14px; border-radius: 10px;
+      background: var(--sage-soft); border: 1px solid var(--deep-green); color: var(--deep-green); font-size: 13.5px; font-weight: 700;
     }
+    .survey-reward-banner.show { display: flex; align-items: center; gap: 8px; }
 
-    .survey-reward-banner.show {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    /* ========== Toast Notification ========== */
+    /* Toast */
     .toast-msg {
-      position: fixed;
-      left: 50%;
-      bottom: calc(var(--bottom-nav-h) + 16px);
-      transform: translateX(-50%) translateY(20px);
-      z-index: 300;
-      background: var(--deep-green);
-      color: var(--bg-apricot);
-      border: 1px solid var(--wheat-yellow);
-      padding: 10px 18px;
-      border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 700;
-      box-shadow: 0 10px 26px rgba(24, 45, 34, 0.3);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
-      max-width: 92vw;
-      text-align: center;
+      position: fixed; left: 50%; bottom: calc(var(--bottom-nav-h) + 16px); transform: translateX(-50%) translateY(20px);
+      z-index: 300; background: var(--deep-green); color: var(--bg-apricot); border: 1px solid var(--wheat-yellow);
+      padding: 10px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700; opacity: 0; pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease; max-width: 92vw; text-align: center;
     }
+    .toast-msg.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    .toast-msg.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    /* ========== Responsive Breakpoints (Desktop Multi-column) ========== */
     @media (min-width: 768px) {
-      .header-inner {
-        padding: 0 24px;
-      }
-
-      .desktop-nav {
-        display: flex;
-      }
-
-      .bottom-nav {
-        display: none;
-      }
-
-      .app-main {
-        padding: 28px 24px 48px;
-      }
-
-      .hero-banner {
-        grid-template-columns: 1.35fr 0.9fr;
-        padding: 34px 36px;
-      }
-
-      .quick-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 16px;
-      }
-
-      .corridor-stops {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
-
-      .menu-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .two-col-layout {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 24px;
-      }
-
-      .toast-msg {
-        bottom: 28px;
-      }
+      .header-inner { padding: 0 24px; }
+      .desktop-nav { display: flex; }
+      .bottom-nav { display: none; }
+      .app-main { padding: 28px 24px 48px; }
+      .hero-banner { grid-template-columns: 1.35fr 0.9fr; padding: 34px 36px; }
+      .quick-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      .corridor-stops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .coupon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .two-col-layout { grid-template-columns: 1.15fr 0.85fr; gap: 24px; }
+      .toast-msg { bottom: 28px; }
     }
-
     @media (min-width: 1080px) {
-      .header-line-pill {
-        display: inline-flex;
-      }
-
-      .menu-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-      }
+      .header-line-pill { display: inline-flex; }
+      .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .coupon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
   </style>
 </head>
 <body>
-  <!-- Top Compact Header (No wrap, no clip on 390px) -->
   <header class="app-header">
     <div class="header-inner">
       <button type="button" class="brand-mark" id="brand-home-btn" aria-label="返回揉米道首頁">
@@ -1762,7 +486,6 @@
           <rect width="48" height="48" rx="13" fill="#234232" />
           <path d="M24 9C17.2 9 12 14.1 12 20.4C12 26 16.8 30.8 20.4 35.1H27.6C31.2 30.8 36 26 36 20.4C36 14.1 30.8 9 24 9Z" fill="#D9532F" />
           <path d="M16.5 19.5C20 16.2 28 16.2 31.5 19.5" stroke="#E6D3A3" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M24 9V35" stroke="#F5EFE4" stroke-width="1.5" stroke-opacity="0.55" />
           <rect x="20" y="37" width="8" height="4.5" rx="1.5" fill="#E6D3A3" />
         </svg>
         <div class="brand-text-wrap">
@@ -1778,104 +501,53 @@
         <button type="button" class="desktop-nav-btn" data-tab-target="pickup">隨手取</button>
         <button type="button" class="desktop-nav-btn" data-tab-target="mailbox">
           <span>會員郵箱</span>
-          <span class="nav-badge-dot" id="desktop-mail-dot" aria-hidden="true"></span>
+          <span class="nav-badge-dot" id="desktop-mail-dot"></span>
         </button>
       </nav>
 
       <div class="header-actions">
         <span class="header-line-pill">台9線縱谷營業中</span>
-        <button type="button" class="header-pt-btn" id="header-points-btn" aria-label="前往會員郵箱查看揉米點數">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M12 7v10M8.5 10.5h7"></path>
-          </svg>
+        <button type="button" class="header-pt-btn" id="header-points-btn">
           <span id="header-points-text">0 pt</span>
-          <span class="header-mail-dot" id="header-mail-dot" aria-hidden="true"></span>
+          <span class="header-mail-dot" id="header-mail-dot"></span>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
   <main class="app-main">
-    <!-- ==================== 1. 首頁探索 ==================== -->
-    <section id="tab-home" class="tab-panel active" aria-labelledby="home-hero-heading">
+    <!-- 1. 首頁探索 -->
+    <section id="tab-home" class="tab-panel active">
       <div class="hero-banner">
-        <div class="hero-copy">
-          <div class="hero-kicker">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M12 2C7.5 2 4 5.4 4 9.6c0 4.5 3.6 7.8 6 11.4h4c2.4-3.6 6-6.9 6-11.4C20 5.4 16.5 2 12 2z"></path>
-              <rect x="9.5" y="21" width="5" height="2" rx="1"></rect>
-            </svg>
-            <span>花東縱谷創生店（池上－鹿野線）</span>
-          </div>
-          <h1 id="home-hero-heading" class="hero-title">
-            池上優良米 × <span class="accent">鹿野熱氣球嘉年華</span>限定企劃
-          </h1>
-          <p class="hero-desc">
-            北接池上 12km 純淨水圳米源、南應鹿野 18km 高台熱氣球嘉年華與紅烏龍茶韻；揉合海岸山脈直送鮮魚，展望未來串聯東部特色 7-11 旅途補給據點。
-          </p>
+        <div>
+          <div class="hero-kicker">花東縱谷創生店（池上－鹿野線）</div>
+          <h1 class="hero-title">池上優良米 × <span class="accent">鹿野熱氣球嘉年華</span>限定企劃</h1>
+          <p class="hero-desc">北接池上 12km 純淨水圳米源、南應鹿野 18km 高台熱氣球嘉年華與紅烏龍茶韻；揉合海岸山脈直送鮮魚，展望未來串聯東部特色 7-11 旅途補給據點。</p>
           <div class="hero-cta-row">
-            <button type="button" class="btn-primary" data-jump-tab="menu" data-jump-filter="熱門餐食">
-              <span>探索熱門產地餐食</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6"></path>
-              </svg>
-            </button>
-            <button type="button" class="btn-secondary-light" data-jump-tab="pickup">
-              <span>預訂熱氣球隨手取</span>
-            </button>
+            <button type="button" class="btn-primary" data-jump-tab="menu" data-jump-filter="熱門餐食">探索熱門產地餐食 →</button>
+            <button type="button" class="btn-secondary-light" data-jump-tab="mailbox">領取折價券 & 任務</button>
           </div>
         </div>
-
         <div class="hero-art" aria-hidden="true">
-          <!-- Earth-tone Valley Rice & Luye Hot Air Balloon SVG Illustration -->
           <svg viewBox="0 0 340 220" fill="none">
             <rect x="6" y="6" width="328" height="208" rx="22" fill="#2A4E3B" stroke="#E6D3A3" stroke-opacity="0.32" />
             <circle cx="268" cy="54" r="26" fill="#E6D3A3" fill-opacity="0.22" />
             <circle cx="268" cy="54" r="16" fill="#E6D3A3" fill-opacity="0.6" />
-            <!-- Mountains -->
             <path d="M6 162L78 106L146 148L226 94L334 156V214H6V162Z" fill="#1D382A" />
-            <path d="M6 180C76 158 148 164 218 182C264 192 302 188 334 176V214H6V180Z" fill="#C9D6C5" fill-opacity="0.25" />
-            <path d="M6 194C90 176 188 182 334 196V214H6V194Z" fill="#E6D3A3" fill-opacity="0.28" />
-            <!-- Hot Air Balloon 1 -->
             <g transform="translate(115, 24)">
               <path d="M36 0C16.1 0 0 15.2 0 34C0 51.2 14.2 65.1 25.4 78H46.6C57.8 65.1 72 51.2 72 34C72 15.2 55.9 0 36 0Z" fill="#D9532F" />
               <path d="M36 0C24 0 15 15.2 15 34C15 51.2 23 65.1 29.5 78H42.5C49 65.1 57 51.2 57 34C57 15.2 48 0 36 0Z" fill="#E6D3A3" />
-              <path d="M36 0C30.5 0 26 15.2 26 34C26 51.2 29.5 65.1 32.5 78H39.5C42.5 65.1 46 51.2 46 34C46 15.2 41.5 0 36 0Z" fill="#D9532F" />
-              <line x1="28" y1="78" x2="29" y2="85" stroke="#F5EFE4" stroke-width="1.6" />
-              <line x1="44" y1="78" x2="43" y2="85" stroke="#F5EFE4" stroke-width="1.6" />
               <rect x="27" y="85" width="18" height="11" rx="3" fill="#E6D3A3" />
-            </g>
-            <!-- Hot Air Balloon 2 -->
-            <g transform="translate(216, 48) scale(0.58)">
-              <path d="M32 0C14.3 0 0 13.6 0 30.4C0 45.6 12.6 58 22.6 69.5H41.4C51.4 58 64 45.6 64 30.4C64 13.6 49.7 0 32 0Z" fill="#C9D6C5" />
-              <path d="M12 27C23 21 41 21 52 27" stroke="#234232" stroke-width="3" stroke-linecap="round" />
-              <rect x="24" y="74" width="16" height="10" rx="2.5" fill="#D9532F" />
-            </g>
-            <!-- Rice Ear Accent -->
-            <g stroke="#E6D3A3" stroke-width="2" stroke-linecap="round">
-              <path d="M44 196C48 168 58 144 74 128" />
-              <ellipse cx="55" cy="160" rx="5" ry="2.6" transform="rotate(-25 55 160)" fill="#E6D3A3" />
-              <ellipse cx="63" cy="146" rx="5" ry="2.6" transform="rotate(-25 63 146)" fill="#E6D3A3" />
-              <ellipse cx="71" cy="134" rx="5" ry="2.6" transform="rotate(-25 71 134)" fill="#E6D3A3" />
             </g>
           </svg>
         </div>
       </div>
 
-      <!-- Direct 4 Quick Shortcut Cards right below Banner -->
-      <div class="quick-cards-section" aria-label="快捷功能卡片">
+      <div class="quick-cards-section">
         <div class="quick-grid">
-          <!-- 1. 候位狀態 -->
           <button type="button" class="quick-card" id="quick-wait-card">
             <div class="quick-card-top">
-              <div class="quick-icon-box sage">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <path d="M12 7v5l3.5 2"></path>
-                </svg>
-              </div>
+              <div class="quick-icon-box sage">⏱</div>
               <span class="quick-tag live" id="wait-status-badge">即時順暢</span>
             </div>
             <div>
@@ -1885,15 +557,9 @@
             <span class="quick-card-action">點擊更新現場組數 ↻</span>
           </button>
 
-          <!-- 2. 線上訂位 -->
           <button type="button" class="quick-card" data-jump-tab="booking">
             <div class="quick-card-top">
-              <div class="quick-icon-box wheat">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="5" width="18" height="16" rx="3"></rect>
-                  <path d="M16 3v4M8 3v4M3 10h18"></path>
-                </svg>
-              </div>
+              <div class="quick-icon-box wheat">📅</div>
               <span class="quick-tag warm">11:30–20:00</span>
             </div>
             <div>
@@ -1903,231 +569,141 @@
             <span class="quick-card-action">立即預約席次 →</span>
           </button>
 
-          <!-- 3. 限量隨手取 -->
           <button type="button" class="quick-card" data-jump-tab="pickup">
             <div class="quick-card-top">
-              <div class="quick-icon-box terra">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M6 8h12l-1 12H7L6 8z"></path>
-                  <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
-                </svg>
-              </div>
+              <div class="quick-icon-box terra">🛍</div>
               <span class="quick-tag hot" id="home-pickup-stock-tag">今日尚有 26 份</span>
             </div>
             <div>
               <h2 class="quick-card-title">限量隨手取</h2>
-              <p class="quick-card-meta">7 大專屬場次快取・免排隊直上鹿野高台</p>
+              <p class="quick-card-meta">7 大專屬場次快取・可套用折價券</p>
             </div>
             <span class="quick-card-action">選取場次取餐碼 →</span>
           </button>
 
-          <!-- 4. 熱氣球野餐盒 -->
-          <button type="button" class="quick-card" data-jump-tab="menu" data-jump-filter="熱氣球限定盤">
+          <button type="button" class="quick-card" data-jump-tab="mailbox">
             <div class="quick-card-top">
-              <div class="quick-icon-box wheat">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <rect x="3" y="8" width="18" height="12" rx="2.5"></rect>
-                  <path d="M3 14h18M9 8V5h6v3"></path>
-                </svg>
-              </div>
-              <span class="quick-tag hot">嘉年華限定</span>
+              <div class="quick-icon-box wheat">🎟</div>
+              <span class="quick-tag hot" id="home-coupon-tag">3 張可領</span>
             </div>
             <div>
-              <h2 class="quick-card-title">熱氣球野餐盒</h2>
-              <p class="quick-card-meta">池上香米 × 紅烏龍醋飯 × 成功炙燒鬼頭刀</p>
+              <h2 class="quick-card-title">專屬折價券</h2>
+              <p class="quick-card-meta">熱氣球季現折 $30・紅烏龍買一送一</p>
             </div>
-            <span class="quick-card-action">查看限定盤與產地 →</span>
+            <span class="quick-card-action">前往會員郵箱領取 →</span>
           </button>
         </div>
       </div>
 
-      <!-- Regional Corridor Footnote (Chishang -> Luye -> Future Eastern 7-11) -->
       <div class="valley-corridor">
         <div class="corridor-header">
-          <h3 class="corridor-title">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M3 17l6-6 4 4 8-8"></path>
-              <path d="M17 7h4v4"></path>
-            </svg>
-            <span>花東縱谷風土動線（池上－鹿野線）</span>
-          </h3>
+          <h3 class="corridor-title">花東縱谷風土動線（池上－鹿野線）</h3>
           <span class="corridor-badge">地方創生 × 低碳里程餐桌</span>
         </div>
         <div class="corridor-stops">
           <div class="corridor-stop">
             <span class="stop-km">北接 12km</span>
-            <div class="stop-info">
-              <h4>池上米源契作水圳田</h4>
-              <p>新武呂溪純淨水源灌溉，當季現碾一等池上香米直送門市釜鍋。</p>
-            </div>
+            <div class="stop-info"><h4>池上米源契作水圳田</h4><p>新武呂溪純淨水源灌溉，當季現碾一等池上香米直送門市釜鍋。</p></div>
           </div>
           <div class="corridor-stop">
             <span class="stop-km">南應 18km</span>
-            <div class="stop-info">
-              <h4>鹿野高台熱氣球嘉年華</h4>
-              <p>結合鹿野蜜香紅烏龍冷萃入醋飯，打造草地追球最對味的野餐米食。</p>
-            </div>
+            <div class="stop-info"><h4>鹿野高台熱氣球嘉年華</h4><p>結合鹿野蜜香紅烏龍冷萃入醋飯，打造草地追球最對味的野餐米食。</p></div>
           </div>
           <div class="corridor-stop">
             <span class="stop-km future">未來展望</span>
-            <div class="stop-info">
-              <h4>串聯東部特色 7-11 旅途站點</h4>
-              <p>規劃將縱谷隨手取飯糰與紅烏龍米食推向台9線與東海岸特色 7-11 專區。</p>
-            </div>
+            <div class="stop-info"><h4>串聯東部特色 7-11 旅途站點</h4><p>規劃將縱谷隨手取飯糰與紅烏龍米食推向台9線與東海岸特色 7-11 專區。</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. 產地菜單 ==================== -->
-    <section id="tab-menu" class="tab-panel" aria-labelledby="menu-heading">
+    <!-- 2. 產地菜單 -->
+    <section id="tab-menu" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2 id="menu-heading">產地菜單・風土里程料理</h2>
+          <h2>產地菜單・風土里程料理</h2>
           <p>點擊任一餐點卡片，即可開啟查看花東縱谷食材里程與職人工藝故事。</p>
         </div>
       </div>
-
-      <div class="filter-bar" id="menu-filter-bar" role="tablist" aria-label="餐點分類篩選">
-        <button type="button" class="filter-chip active" data-category="熱門餐食" role="tab" aria-selected="true">熱門餐食</button>
-        <button type="button" class="filter-chip" data-category="全部" role="tab" aria-selected="false">全部</button>
-        <button type="button" class="filter-chip" data-category="池上米主打" role="tab" aria-selected="false">池上米主打</button>
-        <button type="button" class="filter-chip" data-category="熱氣球限定盤" role="tab" aria-selected="false">熱氣球限定盤</button>
-        <button type="button" class="filter-chip" data-category="套餐組合" role="tab" aria-selected="false">套餐組合</button>
+      <div class="filter-bar" id="menu-filter-bar" role="tablist">
+        <button type="button" class="filter-chip active" data-category="熱門餐食">熱門餐食</button>
+        <button type="button" class="filter-chip" data-category="全部">全部</button>
+        <button type="button" class="filter-chip" data-category="池上米主打">池上米主打</button>
+        <button type="button" class="filter-chip" data-category="熱氣球限定盤">熱氣球限定盤</button>
+        <button type="button" class="filter-chip" data-category="套餐組合">套餐組合</button>
       </div>
-
       <div class="menu-grid" id="menu-grid"></div>
     </section>
 
-    <!-- ==================== 3. 線上訂位 ==================== -->
-    <section id="tab-booking" class="tab-panel" aria-labelledby="booking-heading">
+    <!-- 3. 線上訂位 -->
+    <section id="tab-booking" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2 id="booking-heading">線上訂位・縱谷創生店內用席</h2>
+          <h2>線上訂位・縱谷創生店內用席</h2>
           <p>提供 11:30–20:00 每 30 分鐘梯次預約，為您保留池上稻香與茶韻慢食時光。</p>
         </div>
       </div>
-
       <div class="two-col-layout">
         <div class="panel-card">
           <form id="booking-form" novalidate>
-            <div class="form-group">
-              <label class="form-label" for="booking-date">用餐日期</label>
-              <input type="date" id="booking-date" class="form-control" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="booking-time">預約時段（11:30–20:00 每 30 分鐘一梯）</label>
-              <select id="booking-time" class="form-control" required></select>
-            </div>
-
+            <div class="form-group"><label class="form-label" for="booking-date">用餐日期</label><input type="date" id="booking-date" class="form-control" required /></div>
+            <div class="form-group"><label class="form-label" for="booking-time">預約時段（11:30–20:00 每 30 分鐘一梯）</label><select id="booking-time" class="form-control" required></select></div>
             <div class="form-group">
               <label class="form-label">用餐人數</label>
               <div class="stepper-row">
-                <button type="button" class="stepper-btn" id="guests-minus-btn" aria-label="減少人數">−</button>
-                <div class="stepper-value" id="guests-display" aria-live="polite">2 位大人</div>
-                <button type="button" class="stepper-btn" id="guests-plus-btn" aria-label="增加人數">+</button>
+                <button type="button" class="stepper-btn" id="guests-minus-btn">−</button>
+                <div class="stepper-value" id="guests-display">2 位貴賓</div>
+                <button type="button" class="stepper-btn" id="guests-plus-btn">+</button>
               </div>
             </div>
-
             <div class="form-group">
               <label class="form-label">座位區域偏好</label>
               <div class="seat-options">
-                <label class="seat-radio-label">
-                  <input type="radio" name="booking-seat" value="縱谷稻浪窗景席" checked />
-                  <span>縱谷稻浪窗景席</span>
-                </label>
-                <label class="seat-radio-label">
-                  <input type="radio" name="booking-seat" value="職人釜飯吧台席" />
-                  <span>職人釜飯吧台席</span>
-                </label>
+                <label class="seat-radio-label"><input type="radio" name="booking-seat" value="縱谷稻浪窗景席" checked /><span>縱谷稻浪窗景席</span></label>
+                <label class="seat-radio-label"><input type="radio" name="booking-seat" value="職人釜飯吧台席" /><span>職人釜飯吧台席</span></label>
               </div>
             </div>
-
-            <div class="form-group">
-              <label class="form-label" for="booking-name">訂位人稱呼</label>
-              <input type="text" id="booking-name" class="form-control" value="林旅人" placeholder="請輸入您的稱呼" required />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="booking-phone">聯絡手機</label>
-              <input type="tel" id="booking-phone" class="form-control" value="0912-368-520" placeholder="例如 0912-345-678" required />
-            </div>
-
-            <button type="submit" class="btn-primary" style="width: 100%; padding: 13px 20px;">
-              <span>送出訂位預約</span>
-            </button>
+            <div class="form-group"><label class="form-label" for="booking-name">訂位人稱呼</label><input type="text" id="booking-name" class="form-control" value="林旅人" required /></div>
+            <div class="form-group"><label class="form-label" for="booking-phone">聯絡手機</label><input type="tel" id="booking-phone" class="form-control" value="0912-368-520" required /></div>
+            <button type="submit" class="btn-primary" style="width:100%;">送出訂位預約</button>
           </form>
         </div>
-
-        <div style="display: flex; flex-direction: column; gap: 16px;">
-          <!-- Booking Confirmation View -->
-          <div id="booking-confirm-view" class="booking-confirm-card hidden" aria-live="polite">
-            <div class="confirm-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" aria-hidden="true">
-                <path d="M20 6L9 17l-5-5"></path>
-              </svg>
-              <span>訂位已確認保留</span>
-            </div>
+        <div style="display:flex; flex-direction:column; gap:16px;">
+          <div id="booking-confirm-view" class="booking-confirm-card hidden">
+            <div class="confirm-badge">✓ 訂位已確認保留</div>
             <div class="confirm-code" id="confirm-code-text">RMD-0000</div>
-            <p style="font-size: 13.5px; color: rgba(245,239,228,0.86);">
-              我們已為您預留《揉米道・花東縱谷創生店》席次，現場出示此代號即可入座。
-            </p>
+            <p style="font-size:13.5px;">現場出示此代號即可入座。</p>
             <div class="confirm-detail-grid">
-              <div class="confirm-detail-item">
-                <span>預約日期</span>
-                <strong id="confirm-date-text">—</strong>
-              </div>
-              <div class="confirm-detail-item">
-                <span>入座時段</span>
-                <strong id="confirm-time-text">—</strong>
-              </div>
-              <div class="confirm-detail-item">
-                <span>用餐人數</span>
-                <strong id="confirm-guests-text">—</strong>
-              </div>
-              <div class="confirm-detail-item">
-                <span>座位與貴賓</span>
-                <strong id="confirm-name-seat-text">—</strong>
-              </div>
+              <div class="confirm-detail-item"><span>預約日期</span><strong id="confirm-date-text">—</strong></div>
+              <div class="confirm-detail-item"><span>入座時段</span><strong id="confirm-time-text">—</strong></div>
+              <div class="confirm-detail-item"><span>用餐人數</span><strong id="confirm-guests-text">—</strong></div>
+              <div class="confirm-detail-item"><span>座位與貴賓</span><strong id="confirm-name-seat-text">—</strong></div>
             </div>
-            <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
               <button type="button" class="btn-secondary-light" id="booking-reset-btn">新增另一筆訂位</button>
               <button type="button" class="btn-primary" data-jump-tab="menu">預先瀏覽產地菜單</button>
             </div>
           </div>
-
-          <!-- Store Guide Card -->
           <div class="info-side-card">
             <h3>池上－鹿野線門市訂位須知</h3>
             <ul class="info-list">
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#234232" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
-                <span>門市位置：台東縣關山／鹿野交界台9線縱谷景觀段（北距池上米倉 12km、南距鹿野高台 18km）。</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#234232" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
-                <span>座位保留 10 分鐘；若趕赴鹿野熱氣球傍晚光雕音樂會，建議搭配「隨手取」外帶野餐盒更從容。</span>
-              </li>
-              <li>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#234232" stroke-width="2.2" style="flex-shrink:0; margin-top:2px;"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
-                <span>入座用餐後可掃描桌牌 QR Code 或開啟「會員郵箱」回填風味調查，即享揉米點數回饋。</span>
-              </li>
+              <li>北距池上米倉 12km、南距鹿野高台 18km。</li>
+              <li>座位保留 10 分鐘；趕熱氣球光雕音樂會可搭配「隨手取」。</li>
+              <li>入座用餐後可掃描桌牌 QR Code 或開啟「會員郵箱」回填調查領 +50 pt。</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 4. 隨手取 ==================== -->
-    <section id="tab-pickup" class="tab-panel" aria-labelledby="pickup-heading">
+    <!-- 4. 隨手取 -->
+    <section id="tab-pickup" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2 id="pickup-heading">限量隨手取・縱谷快取專區</h2>
-          <p>選定專屬出爐場次線上預留，憑取餐碼到店即取；取消訂單將自動回補現場庫存。</p>
+          <h2>限量隨手取・縱谷快取專區</h2>
+          <p>選定專屬出爐場次線上預留，可套用已領取折價券；取消訂單將自動回補現場庫存。</p>
         </div>
       </div>
-
       <div class="two-col-layout">
         <div class="panel-card">
           <div class="pickup-slot-box">
@@ -2142,225 +718,113 @@
               <option value="19:00（夜間限定場）">19:00（夜間限定場）</option>
             </select>
           </div>
-
           <div class="pickup-items-list" id="pickup-items-container"></div>
+
+          <div class="pickup-coupon-box">
+            <label for="pickup-coupon-select">🎟 套用折價券（請先至「會員郵箱」領取）</label>
+            <select id="pickup-coupon-select" class="form-control" style="padding:8px 10px; font-size:13.5px; font-weight:700;">
+              <option value="none">不使用折價券</option>
+            </select>
+          </div>
 
           <div class="pickup-checkout-bar">
             <div class="pickup-total-text">
-              已選 <span id="pickup-selected-count">0</span> 份・合計 <strong id="pickup-total-price">NT$ 0</strong>
+              已選 <span id="pickup-selected-count">0</span> 份・實付 <strong id="pickup-total-price">NT$ 0</strong>
+              <span id="pickup-discount-note" style="display:block; font-size:12px; color:var(--terracotta); font-weight:700;"></span>
             </div>
-            <button type="button" class="btn-primary" id="submit-pickup-btn">
-              <span>下單產生取餐碼</span>
-            </button>
+            <button type="button" class="btn-primary" id="submit-pickup-btn">下單產生取餐碼</button>
           </div>
         </div>
-
         <div class="panel-card">
-          <h3 style="font-size: 17px; font-weight: 800; color: var(--deep-green); margin-bottom: 6px;">
-            我的隨手取憑證
-          </h3>
-          <p style="font-size: 12.5px; color: var(--ink-muted); margin-bottom: 14px;">
-            未來亦規劃與東部特色 7-11 合作取餐櫃位，實現縱谷旅途無縫取餐體驗。
-          </p>
-          <div id="pickup-orders-list" class="orders-list" aria-live="polite"></div>
+          <h3 style="font-size:17px; font-weight:800; color:var(--deep-green); margin-bottom:6px;">我的隨手取憑證</h3>
+          <p style="font-size:12.5px; color:var(--ink-muted); margin-bottom:14px;">未來亦規劃與東部特色 7-11 合作取餐櫃位，實現縱谷旅途無縫取餐體驗。</p>
+          <div id="pickup-orders-list" class="orders-list"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 5. 會員郵箱 ==================== -->
-    <section id="tab-mailbox" class="tab-panel" aria-labelledby="mailbox-heading">
+    <!-- 5. 會員郵箱 + 折價券 -->
+    <section id="tab-mailbox" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2 id="mailbox-heading">會員郵箱・風味任務與點數回饋</h2>
-          <p>參與花東縱谷米食風味共創，累積揉米點數兌換產地限定小禮。</p>
+          <h2>會員郵箱・折價券與風味任務</h2>
+          <p>領取花東縱谷專屬折價券，參與米食風味共創累積揉米點數。</p>
         </div>
       </div>
 
-      <!-- Top Points Balance Badge + QR Code Note -->
       <div class="points-hero-card">
         <div class="points-badge-wrap">
-          <div class="points-medal" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-          </div>
+          <div class="points-medal">★</div>
           <div>
             <div class="points-label">揉米點數餘額徽章</div>
-            <div class="points-balance-badge" id="mailbox-points-badge" aria-live="polite">
-              <span id="mailbox-points-value">0 pt</span>
-            </div>
+            <div class="points-balance-badge" id="mailbox-points-badge"><span id="mailbox-points-value">0 pt</span></div>
           </div>
         </div>
-        <div class="qr-hint-note">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E6D3A3" stroke-width="2" style="flex-shrink:0;" aria-hidden="true">
-            <rect x="3" y="3" width="7" height="7"></rect>
-            <rect x="14" y="3" width="7" height="7"></rect>
-            <rect x="3" y="14" width="7" height="7"></rect>
-            <path d="M14 14h3v3h-3zM18 18h3v3h-3zM18 14h3"></path>
-          </svg>
-          <span>亦支援用餐桌牌 QR Code 掃碼回填</span>
-        </div>
+        <div class="qr-hint-note">亦支援用餐桌牌 QR Code 掃碼回填</div>
       </div>
 
-      <!-- Mail List -->
+      <div class="coupon-section">
+        <h3 class="coupon-section-title">🎟 專屬折價券（領取後可於「隨手取」直接折抵）</h3>
+        <div class="coupon-grid" id="coupon-grid"></div>
+      </div>
+
       <div class="mail-list">
-        <!-- Mission Letter -->
         <article class="mail-card featured" id="survey-mail-card">
-          <button type="button" class="mail-header-btn" id="survey-mail-toggle" aria-expanded="false" aria-controls="survey-mail-body">
+          <button type="button" class="mail-header-btn" id="survey-mail-toggle" aria-expanded="false">
             <div class="mail-title-group">
               <span class="mail-subject">【調查委託】鹿野熱氣球季・池上米風味調查表</span>
               <span class="mail-meta">來自：揉米道縱谷料理研發室・完成問卷即時發放 +50 揉米點數</span>
             </div>
             <span class="mail-status-pill" id="survey-mail-status">待回報・+50 pt</span>
           </button>
-
           <div class="mail-body" id="survey-mail-body">
-            <div class="survey-intro">
-              感謝您造訪《揉米道・花東縱谷創生店（池上－鹿野線）》！誠摯邀請您花 15 秒回饋本次池上香米與鹿野紅烏龍醋飯的品嚐感受，協助我們調校最適合熱氣球草地野餐與未來東部特色 7-11 聯名鮮食的米飯比例。
-            </div>
-
+            <div class="survey-intro">感謝您造訪《揉米道・花東縱谷創生店》！完成 15 秒風味調查，協助我們調校最適合熱氣球野餐與未來 7-11 聯名鮮食的比例。</div>
             <form id="flavor-survey-form" novalidate>
-              <!-- Question 1: Lightweight Star Rating -->
               <div class="survey-q">
-                <div class="survey-q-title">1. 您對「池上香米 × 鹿野紅烏龍醋飯」的整體Q彈度與茶韻滿意度？（星等評分）</div>
-                <div class="star-rating-row" id="survey-star-group" role="radiogroup" aria-label="米飯風味星等評分">
-                  <button type="button" class="star-btn selected" data-star="1" aria-label="1 顆星">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </button>
-                  <button type="button" class="star-btn selected" data-star="2" aria-label="2 顆星">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </button>
-                  <button type="button" class="star-btn selected" data-star="3" aria-label="3 顆星">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </button>
-                  <button type="button" class="star-btn selected" data-star="4" aria-label="4 顆星">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </button>
-                  <button type="button" class="star-btn selected" data-star="5" aria-label="5 顆星">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-                  </button>
-                  <span id="star-score-label" style="font-size: 13px; font-weight: 700; color: var(--terracotta); margin-left: 4px;">5 星極致推薦</span>
+                <div class="survey-q-title">1. 您對「池上香米 × 鹿野紅烏龍醋飯」的整體滿意度？</div>
+                <div class="star-rating-row" id="survey-star-group">
+                  <button type="button" class="star-btn selected" data-star="1">★</button>
+                  <button type="button" class="star-btn selected" data-star="2">★</button>
+                  <button type="button" class="star-btn selected" data-star="3">★</button>
+                  <button type="button" class="star-btn selected" data-star="4">★</button>
+                  <button type="button" class="star-btn selected" data-star="5">★</button>
+                  <span id="star-score-label" style="font-size:13px; font-weight:700; color:var(--terracotta); margin-left:4px;">5 星極致推薦</span>
                 </div>
               </div>
-
-              <!-- Question 2: Single Choice -->
               <div class="survey-q">
-                <div class="survey-q-title">2. 本次最令您印象深刻的花東縱谷風土食材為？（單選）</div>
+                <div class="survey-q-title">2. 最令您印象深刻的花東縱谷風土食材？（單選）</div>
                 <div class="radio-stack">
-                  <label class="radio-option">
-                    <input type="radio" name="fav-ingredient" value="池上香米 12km（新武呂溪契作一等米）" checked />
-                    <span>池上香米 12km（新武呂溪水圳契作・粒粒飽滿回甘）</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="fav-ingredient" value="鹿野紅烏龍醋飯 18km（冷萃熟果蜜香入飯）" />
-                    <span>鹿野紅烏龍醋飯 18km（冷萃熟果蜜香拌入琥珀醋飯）</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="fav-ingredient" value="成功鬼頭刀（海岸山脈直送炙燒鮮魚）" />
-                    <span>成功鬼頭刀（翻越海岸山脈直送・稻草炙燒鮮甜）</span>
-                  </label>
+                  <label class="radio-option"><input type="radio" name="fav-ingredient" value="池上香米 12km" checked /><span>池上香米 12km（新武呂溪水圳契作）</span></label>
+                  <label class="radio-option"><input type="radio" name="fav-ingredient" value="鹿野紅烏龍醋飯 18km" /><span>鹿野紅烏龍醋飯 18km（冷萃熟果蜜香）</span></label>
+                  <label class="radio-option"><input type="radio" name="fav-ingredient" value="成功鬼頭刀" /><span>成功鬼頭刀（翻越海岸山脈直送炙燒）</span></label>
                 </div>
               </div>
-
-              <!-- Question 3: Single Choice -->
-              <div class="survey-q">
-                <div class="survey-q-title">3. 若未來串聯東部特色 7-11 推出聯名隨手取，您最期待哪種形式？（單選）</div>
-                <div class="radio-stack">
-                  <label class="radio-option">
-                    <input type="radio" name="future-711" value="熱氣球雙味紅烏龍握飯糰" checked />
-                    <span>熱氣球雙味紅烏龍握飯糰（單手即食補給）</span>
-                  </label>
-                  <label class="radio-option">
-                    <input type="radio" name="future-711" value="池上米炙燒鬼頭刀迷你野餐盒" />
-                    <span>池上米炙燒鬼頭刀迷你野餐盒（看日出／追球首選）</span>
-                  </label>
-                </div>
-              </div>
-
               <div class="survey-submit-wrap">
-                <span style="font-size: 12.5px; color: var(--ink-muted);">提交後點數將立即匯入您的會員帳戶</span>
-                <button type="submit" class="btn-primary" id="survey-submit-btn">
-                  <span>送出調查並領取 +50 pt</span>
-                </button>
+                <span style="font-size:12.5px; color:var(--ink-muted);">提交後點數立即匯入餘額徽章</span>
+                <button type="submit" class="btn-primary" id="survey-submit-btn">送出調查並領取 +50 pt</button>
               </div>
             </form>
-
-            <div class="survey-reward-banner" id="survey-reward-banner" aria-live="polite">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-                <path d="M20 6L9 17l-5-5"></path>
-              </svg>
-              <span>感謝回報！已發放 +50 揉米點數至您的餘額徽章（目前餘額 50 pt）。</span>
-            </div>
-          </div>
-        </article>
-
-        <!-- Welcome Letter -->
-        <article class="mail-card">
-          <button type="button" class="mail-header-btn" id="welcome-mail-toggle" aria-expanded="false" aria-controls="welcome-mail-body">
-            <div class="mail-title-group">
-              <span class="mail-subject">【縱谷家書】歡迎來到揉米道池上－鹿野創生店</span>
-              <span class="mail-meta">來自：揉米道店長・花東縱谷米食慢旅指南</span>
-            </div>
-            <span class="mail-status-pill completed">品牌通知</span>
-          </button>
-          <div class="mail-body" id="welcome-mail-body">
-            <div class="survey-intro">
-              旅人您好：從北端池上萬安金色稻浪，一路向南行經關山至鹿野高台熱氣球草坡，我們用雙手揉合縱谷 30 公里內的陽光、茶香與太平洋海風。期待在門市與未來的東部特色 7-11 旅途站點與您相遇！
-            </div>
+            <div class="survey-reward-banner" id="survey-reward-banner">✓ 感謝回報！已發放 +50 揉米點數（目前餘額 50 pt）。</div>
           </div>
         </article>
       </div>
     </section>
   </main>
 
-  <!-- Mobile Portrait Bottom Navigation (5 Tabs, crisp no-wrap at 390px) -->
   <nav class="bottom-nav" aria-label="手機底部導覽列">
-    <button type="button" class="bottom-nav-btn active" data-tab-target="home">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5z"></path>
-      </svg>
-      <span>首頁探索</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab-target="menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M4 11h16a7 7 0 0 1-14 0H4z"></path>
-        <path d="M3 11h18M8 20h8M9 7c0-1.5 1.5-2.5 1.5-4M14 7c0-1.5 1.5-2.5 1.5-4"></path>
-      </svg>
-      <span>產地菜單</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab-target="booking">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="16" rx="2.5"></rect>
-        <path d="M16 3v4M8 3v4M3 10h18"></path>
-      </svg>
-      <span>線上訂位</span>
-    </button>
-    <button type="button" class="bottom-nav-btn" data-tab-target="pickup">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <path d="M6 8h12l-1.2 12H7.2L6 8z"></path>
-        <path d="M9 8V6a3 3 0 0 1 6 0v2"></path>
-      </svg>
-      <span>隨手取</span>
-    </button>
+    <button type="button" class="bottom-nav-btn active" data-tab-target="home"><span>🏠</span><span>首頁探索</span></button>
+    <button type="button" class="bottom-nav-btn" data-tab-target="menu"><span>🍱</span><span>產地菜單</span></button>
+    <button type="button" class="bottom-nav-btn" data-tab-target="booking"><span>📅</span><span>線上訂位</span></button>
+    <button type="button" class="bottom-nav-btn" data-tab-target="pickup"><span>🛍</span><span>隨手取</span></button>
     <button type="button" class="bottom-nav-btn" data-tab-target="mailbox">
-      <span class="bottom-nav-dot" id="mobile-mail-dot" aria-hidden="true"></span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-        <rect x="3" y="5" width="18" height="14" rx="2.5"></rect>
-        <path d="M3 7l9 6 9-6"></path>
-      </svg>
-      <span>會員郵箱</span>
+      <span class="bottom-nav-dot" id="mobile-mail-dot"></span><span>📬</span><span>會員郵箱</span>
     </button>
   </nav>
 
-  <!-- Origin Story Modal -->
-  <div class="modal-backdrop" id="origin-modal" role="dialog" aria-modal="true" aria-labelledby="modal-dish-title">
+  <div class="modal-backdrop" id="origin-modal">
     <div class="modal-dialog">
       <div class="modal-art-header">
-        <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="關閉產地故事彈窗">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12"></path>
-          </svg>
-        </button>
+        <button type="button" class="modal-close-btn" id="modal-close-btn">✕</button>
         <div class="modal-svg-slot" id="modal-svg-slot"></div>
       </div>
       <div class="modal-content">
@@ -2369,18 +833,10 @@
           <span class="modal-price" id="modal-dish-price">NT$ 0</span>
         </div>
         <p class="modal-desc" id="modal-dish-desc"></p>
-
         <div class="story-box">
-          <div class="story-box-title">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"></path>
-              <circle cx="12" cy="10" r="2.5"></circle>
-            </svg>
-            <span>花東縱谷產地溯源故事</span>
-          </div>
+          <div class="story-box-title">花東縱谷產地溯源故事</div>
           <div id="modal-stories-list"></div>
         </div>
-
         <div class="modal-actions">
           <button type="button" class="btn-outline-green" id="modal-go-booking-btn">預約內用品嚐</button>
           <button type="button" class="btn-primary" id="modal-go-pickup-btn">前往隨手取預訂</button>
@@ -2389,738 +845,316 @@
     </div>
   </div>
 
-  <!-- Toast Feedback -->
-  <div id="app-toast" class="toast-msg" role="status" aria-live="polite"></div>
+  <div id="app-toast" class="toast-msg"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
-      /* ==================== Earth-Tone Embedded SVG Illustrations ==================== */
-      const SVG_ART = {
-        balloonPicnic: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <rect x="24" y="54" width="192" height="78" rx="14" fill="#234232"/>
-            <rect x="30" y="60" width="84" height="66" rx="10" fill="#F5EFE4"/>
-            <rect x="122" y="60" width="88" height="66" rx="10" fill="#E6D3A3"/>
-            <!-- Rice balls -->
-            <path d="M56 76L76 112H36L56 76Z" fill="#FFFDF9" stroke="#D9532F" stroke-width="2"/>
-            <rect x="47" y="98" width="18" height="14" rx="2" fill="#234232"/>
-            <path d="M90 78L108 112H72L90 78Z" fill="#E8C9A0" stroke="#8C5230" stroke-width="1.8"/>
-            <rect x="82" y="99" width="16" height="13" rx="2" fill="#234232"/>
-            <!-- Mahi-mahi slices & garnish -->
-            <ellipse cx="154" cy="86" rx="22" ry="11" fill="#D9532F"/>
-            <path d="M138 84c8-4 20-4 30 0" stroke="#F5EFE4" stroke-width="2" stroke-linecap="round"/>
-            <ellipse cx="176" cy="105" rx="20" ry="10" fill="#E0724E"/>
-            <circle cx="142" cy="109" r="7" fill="#6F8F72"/>
-            <!-- Mini Balloon Emblem -->
-            <path d="M120 12c-10 0-18 7.5-18 16.8 0 8 6.8 14.8 12.2 21.2h11.6c5.4-6.4 12.2-13.2 12.2-21.2C138 19.5 130 12 120 12z" fill="#D9532F"/>
-            <path d="M107 26c8-5 18-5 26 0" stroke="#E6D3A3" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        `,
-        mahiDonburi: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <ellipse cx="120" cy="82" rx="82" ry="44" fill="#234232"/>
-            <ellipse cx="120" cy="76" rx="74" ry="38" fill="#E6D3A3"/>
-            <ellipse cx="120" cy="77" rx="66" ry="31" fill="#F2DEC0"/>
-            <!-- Seared Mahi-Mahi fillets -->
-            <path d="M70 68C86 55 116 55 132 68C120 80 86 81 70 68Z" fill="#D9532F"/>
-            <path d="M92 84C110 71 142 71 160 84C146 96 112 97 92 84Z" fill="#C94523"/>
-            <path d="M84 65l8 7M98 63l8 8M114 81l8 8M130 80l8 8" stroke="#F5EFE4" stroke-width="2" stroke-linecap="round"/>
-            <!-- Herbs & Egg yolk -->
-            <circle cx="156" cy="64" r="11" fill="#E39D25"/>
-            <circle cx="80" cy="88" r="7" fill="#5D8266"/>
-            <circle cx="91" cy="94" r="5" fill="#7FA085"/>
-            <path d="M46 96C62 124 178 124 194 96" fill="#234232"/>
-            <rect x="92" y="122" width="56" height="8" rx="4" fill="#D9532F"/>
-          </svg>
-        `,
-        chishangOnigiri: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <rect x="28" y="96" width="184" height="26" rx="10" fill="#C9D6C5" stroke="#234232" stroke-width="2"/>
-            <!-- Left White Chishang Rice Onigiri -->
-            <path d="M86 32L126 102H46L86 32Z" fill="#FFFDF8" stroke="#234232" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="70" y="76" width="32" height="26" rx="3" fill="#234232"/>
-            <circle cx="86" cy="60" r="6" fill="#D9532F"/>
-            <!-- Right Red Oolong Vinegar Rice Onigiri -->
-            <path d="M154 40L190 102H118L154 40Z" fill="#E5C69B" stroke="#234232" stroke-width="2.2" stroke-linejoin="round"/>
-            <rect x="140" y="78" width="28" height="24" rx="3" fill="#234232"/>
-            <path d="M146 63c5-4 11-4 16 0" stroke="#D9532F" stroke-width="2.5" stroke-linecap="round"/>
-          </svg>
-        `,
-        kamameshiPot: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <!-- Wooden Trivet -->
-            <rect x="48" y="114" width="144" height="12" rx="5" fill="#B5895A"/>
-            <!-- Iron Pot -->
-            <path d="M56 66H184L174 114H66L56 66Z" fill="#234232"/>
-            <rect x="44" y="58" width="152" height="10" rx="5" fill="#325944"/>
-            <!-- Steaming Chishang Rice -->
-            <path d="M66 58C82 40 158 40 174 58H66Z" fill="#FFFDF8"/>
-            <circle cx="102" cy="51" r="4" fill="#E6D3A3"/>
-            <circle cx="122" cy="48" r="5" fill="#D9532F"/>
-            <circle cx="140" cy="52" r="4.5" fill="#6D9175"/>
-            <!-- Steam lines -->
-            <path d="M96 32c0-6 5-8 5-14M120 29c0-6 5-8 5-14M144 32c0-6 5-8 5-14" stroke="#D9532F" stroke-width="2" stroke-linecap="round"/>
-          </svg>
-        `,
-        balloonPlatter: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <ellipse cx="120" cy="92" rx="88" ry="40" fill="#E6D3A3" stroke="#234232" stroke-width="2.2"/>
-            <ellipse cx="120" cy="92" rx="74" ry="30" fill="#FAF4E8"/>
-            <!-- Three Balloon-shaped Temari Sushi -->
-            <circle cx="82" cy="86" r="18" fill="#D9532F"/>
-            <path d="M68 92c9 6 19 6 28 0" fill="#FFFDF8"/>
-            <circle cx="120" cy="82" r="19" fill="#E5C391"/>
-            <path d="M107 74c8-5 18-5 26 0" stroke="#234232" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="158" cy="87" r="17" fill="#234232"/>
-            <circle cx="158" cy="82" r="7" fill="#E6D3A3"/>
-            <!-- Tea cup -->
-            <rect x="108" y="22" width="24" height="26" rx="5" fill="#234232"/>
-            <rect x="112" y="26" width="16" height="8" rx="2" fill="#D9532F"/>
-          </svg>
-        `,
-        valleyCombo: `
-          <svg viewBox="0 0 240 150" fill="none" aria-hidden="true">
-            <!-- Tray -->
-            <rect x="24" y="34" width="192" height="96" rx="16" fill="#DFC99B" stroke="#234232" stroke-width="2"/>
-            <!-- Main Rice Bowl -->
-            <circle cx="86" cy="82" r="34" fill="#234232"/>
-            <circle cx="86" cy="82" r="28" fill="#FFFDF8"/>
-            <path d="M68 78c10-9 26-9 36 0" stroke="#D9532F" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="86" cy="92" r="6" fill="#6F9277"/>
-            <!-- Red Oolong Cold Brew Bottle & Amazake Cup -->
-            <rect x="142" y="50" width="24" height="58" rx="8" fill="#B84425" stroke="#234232" stroke-width="1.8"/>
-            <rect x="147" y="42" width="14" height="8" rx="2" fill="#234232"/>
-            <rect x="145" y="68" width="18" height="18" rx="3" fill="#F5EFE4"/>
-            <circle cx="188" cy="90" r="16" fill="#234232"/>
-            <circle cx="188" cy="90" r="11" fill="#F5EFE4"/>
-          </svg>
-        `
+      const DISH_IMAGES = {
+        balloonPicnic: 'images/balloon-picnic.jpg',
+        mahiDonburi: 'images/mahi-donburi.jpg',
+        chishangOnigiri: 'images/chishang-onigiri.jpg',
+        kamameshiPot: 'images/kamameshi-pot.jpg',
+        balloonPlatter: 'images/balloon-platter.jpg',
+        valleyCombo: 'images/valley-combo.jpg'
       };
 
-      /* ==================== Origin Stories Library ==================== */
       const ORIGIN_STORIES = {
-        chishangRice: {
-          name: '池上香米（契作一等米）',
-          km: '北接產地 12km',
-          detail: '取自池上萬安與新開園水圳流域契作田，引新武呂溪純淨高山雪水灌溉，縱谷日夜溫差鎖住澱粉甜度，冷熱皆保有彈牙米心。'
-        },
-        redOolongVinegar: {
-          name: '鹿野紅烏龍醋飯',
-          km: '南應產地 18km',
-          detail: '選用鹿野高台重發酵蜜香紅烏龍，以 8 小時冷萃琥珀茶湯取代純水拌入陳年米醋與溫熱池上飯，散發熟果蜜香與清爽尾韻。'
-        },
-        chenggongMahi: {
-          name: '成功鬼頭刀（新港直送）',
-          km: '海岸山脈鮮送',
-          detail: '台東成功新港漁港當日拍賣黑潮鬼頭刀（Mahi-mahi），翻越玉長公路直送縱谷，以乾稻草微炙表皮激發油脂甘甜。'
-        }
+        chishangRice: { name: '池上香米（契作一等米）', km: '北接產地 12km', detail: '取自池上萬安水圳流域契作田，引新武呂溪純淨雪水灌溉，冷熱皆彈牙。' },
+        redOolongVinegar: { name: '鹿野紅烏龍醋飯', km: '南應產地 18km', detail: '鹿野高台重發酵蜜香紅烏龍冷萃入飯，散發熟果蜜香與清爽尾韻。' },
+        chenggongMahi: { name: '成功鬼頭刀（新港直送）', km: '海岸山脈鮮送', detail: '台東成功新港漁港當日拍賣黑潮鬼頭刀，乾稻草微炙激發油脂甘甜。' }
       };
 
-      /* ==================== Menu Data (5 Filter Categories) ==================== */
       const MENU_ITEMS = [
-        {
-          id: 'm1',
-          name: '鹿野熱氣球山海雙層野餐盒',
-          price: 360,
-          categories: ['熱門餐食', '熱氣球限定盤', '套餐組合'],
-          popular: true,
-          artKey: 'balloonPicnic',
-          originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km', '成功鬼頭刀'],
-          summary: '嘉年華草地追球首選！一次品嚐白米鹽麴飯糰、紅烏龍醋飯與稻草炙燒成功鬼頭刀。',
-          stories: ['chishangRice', 'redOolongVinegar', 'chenggongMahi']
-        },
-        {
-          id: 'm2',
-          name: '紅烏龍醋飯炙燒鬼頭刀丼',
-          price: 320,
-          categories: ['熱門餐食', '池上米主打'],
-          popular: true,
-          artKey: 'mahiDonburi',
-          originTags: ['鹿野紅烏龍醋飯 18km', '成功鬼頭刀', '池上香米 12km'],
-          summary: '琥珀色紅烏龍茶韻醋飯鋪滿厚切炙燒成功鬼頭刀，佐池上有機土雞蛋黃與刺蔥油。',
-          stories: ['redOolongVinegar', 'chenggongMahi', 'chishangRice']
-        },
-        {
-          id: 'm3',
-          name: '縱谷雙米手揉飯糰盤',
-          price: 210,
-          categories: ['熱門餐食', '池上米主打'],
-          popular: true,
-          artKey: 'chishangOnigiri',
-          originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km'],
-          summary: '池上初碾白米梅子飯糰 × 鹿野紅烏龍茶香醋飯糰，未來東部特色 7-11 聯名搶先體驗款。',
-          stories: ['chishangRice', 'redOolongVinegar']
-        },
-        {
-          id: 'm4',
-          name: '池上水圳羽釜炊きたて鮮魚飯',
-          price: 340,
-          categories: ['池上米主打'],
-          popular: false,
-          artKey: 'kamameshiPot',
-          originTags: ['池上香米 12km', '成功鬼頭刀'],
-          summary: '單鍋現炊 12km 池上新米，開蓋拌入炙燒成功鬼頭刀魚鬆與縱谷破布子，鍋巴焦香迷人。',
-          stories: ['chishangRice', 'chenggongMahi']
-        },
-        {
-          id: 'm5',
-          name: '高台光雕三色手毬壽司限定盤',
-          price: 290,
-          categories: ['熱門餐食', '熱氣球限定盤'],
-          popular: true,
-          artKey: 'balloonPlatter',
-          originTags: ['鹿野紅烏龍醋飯 18km', '成功鬼頭刀', '池上香米 12km'],
-          summary: '以熱氣球圓潤造型揉製三色手毬米食，搭配鹿野蜜香紅烏龍熱茶一杯。',
-          stories: ['redOolongVinegar', 'chenggongMahi', 'chishangRice']
-        },
-        {
-          id: 'm6',
-          name: '池上－鹿野線縱谷慢旅雙飲套餐',
-          price: 420,
-          categories: ['套餐組合'],
-          popular: false,
-          artKey: 'valleyCombo',
-          originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km', '成功鬼頭刀'],
-          summary: '含炙燒鬼頭刀茶韻米丼、冷萃鹿野紅烏龍茶瓶與自家發酵池上米麴甘酒。',
-          stories: ['chishangRice', 'redOolongVinegar', 'chenggongMahi']
-        }
+        { id: 'm1', name: '鹿野熱氣球山海雙層野餐盒', price: 360, categories: ['熱門餐食', '熱氣球限定盤', '套餐組合'], popular: true, artKey: 'balloonPicnic', originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km', '成功鬼頭刀'], summary: '嘉年華草地追球首選！一次品嚐白米鹽麴飯糰、紅烏龍醋飯與炙燒鬼頭刀。', stories: ['chishangRice', 'redOolongVinegar', 'chenggongMahi'] },
+        { id: 'm2', name: '紅烏龍醋飯炙燒鬼頭刀丼', price: 320, categories: ['熱門餐食', '池上米主打'], popular: true, artKey: 'mahiDonburi', originTags: ['鹿野紅烏龍醋飯 18km', '成功鬼頭刀', '池上香米 12km'], summary: '琥珀色紅烏龍醋飯鋪滿厚切炙燒成功鬼頭刀，佐土雞蛋黃與刺蔥油。', stories: ['redOolongVinegar', 'chenggongMahi', 'chishangRice'] },
+        { id: 'm3', name: '縱谷雙米手揉飯糰盤', price: 210, categories: ['熱門餐食', '池上米主打'], popular: true, artKey: 'chishangOnigiri', originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km'], summary: '池上白米梅子飯糰 × 鹿野紅烏龍醋飯糰，未來東部 7-11 聯名搶先體驗款。', stories: ['chishangRice', 'redOolongVinegar'] },
+        { id: 'm4', name: '池上水圳羽釜鮮魚飯', price: 340, categories: ['池上米主打'], popular: false, artKey: 'kamameshiPot', originTags: ['池上香米 12km', '成功鬼頭刀'], summary: '單鍋現炊 12km 池上新米，拌入炙燒鬼頭刀魚鬆與縱谷破布子。', stories: ['chishangRice', 'chenggongMahi'] },
+        { id: 'm5', name: '高台光雕三色手毬壽司限定盤', price: 290, categories: ['熱門餐食', '熱氣球限定盤'], popular: true, artKey: 'balloonPlatter', originTags: ['鹿野紅烏龍醋飯 18km', '成功鬼頭刀', '池上香米 12km'], summary: '以熱氣球圓潤造型揉製三色手毬米食，搭配鹿野蜜香紅烏龍熱茶。', stories: ['redOolongVinegar', 'chenggongMahi', 'chishangRice'] },
+        { id: 'm6', name: '池上－鹿野線縱谷慢旅雙飲套餐', price: 420, categories: ['套餐組合'], popular: false, artKey: 'valleyCombo', originTags: ['池上香米 12km', '鹿野紅烏龍醋飯 18km', '成功鬼頭刀'], summary: '含炙燒鬼頭刀茶韻米丼、冷萃鹿野紅烏龍與自家發酵米麴甘酒。', stories: ['chishangRice', 'redOolongVinegar', 'chenggongMahi'] }
       ];
 
-      /* ==================== State ==================== */
       const state = {
         activeTab: 'home',
         activeCategory: '熱門餐食',
         waitGroups: 3,
-        waitMinutes: 12,
         bookingGuests: 2,
         points: 0,
         surveyStar: 5,
         surveyCompleted: false,
+        coupons: [
+          { id: 'c1', value: '-$30', name: '熱氣球季首購現折 $30', desc: '隨手取滿 NT$ 200 即可折抵', discount: 30, minSpend: 200, claimed: false },
+          { id: 'c2', value: '買1送1', name: '鹿野紅烏龍冷萃茶 買一送一券', desc: '到店隨手取或內用出示即可兌換', discount: 0, minSpend: 0, claimed: false },
+          { id: 'c3', value: '88折', name: '東部特色 7-11 聯名飯糰搶先券', desc: '體驗限定款折抵 NT$ 20', discount: 20, minSpend: 180, claimed: false }
+        ],
+        selectedCouponId: 'none',
         pickupItems: [
-          {
-            id: 'p1',
-            name: '鹿野熱氣球山海雙層野餐盒',
-            sub: '池上香米 12km × 紅烏龍醋飯 18km × 成功鬼頭刀',
-            price: 360,
-            stock: 8,
-            selectedQty: 1
-          },
-          {
-            id: 'p2',
-            name: '縱谷雙米手揉飯糰隨行組',
-            sub: '東部特色 7-11 未來串聯概念款（2 入裝）',
-            price: 180,
-            stock: 10,
-            selectedQty: 0
-          },
-          {
-            id: 'p3',
-            name: '紅烏龍醋飯炙燒鬼頭刀便當',
-            sub: '新港直送鬼頭刀厚切炙燒・附冷萃紅烏龍',
-            price: 320,
-            stock: 8,
-            selectedQty: 0
-          }
+          { id: 'p1', artKey: 'balloonPicnic', name: '鹿野熱氣球山海雙層野餐盒', sub: '池上香米 × 紅烏龍醋飯 × 鬼頭刀', price: 360, stock: 8, selectedQty: 1 },
+          { id: 'p2', artKey: 'chishangOnigiri', name: '縱谷雙米手揉飯糰隨行組', sub: '東部特色 7-11 聯名概念款（2 入）', price: 180, stock: 10, selectedQty: 0 },
+          { id: 'p3', artKey: 'mahiDonburi', name: '紅烏龍醋飯炙燒鬼頭刀便當', sub: '新港直送厚切炙燒・附冷萃紅烏龍', price: 320, stock: 8, selectedQty: 0 }
         ],
         pickupOrders: [],
         orderSeq: 801
       };
 
-      /* ==================== Toast Helper ==================== */
       let toastTimer = null;
-      function showToast(message) {
-        const toastEl = document.getElementById('app-toast');
-        toastEl.textContent = message;
-        toastEl.classList.add('visible');
+      function showToast(msg) {
+        const el = document.getElementById('app-toast');
+        el.textContent = msg;
+        el.classList.add('visible');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(function () {
-          toastEl.classList.remove('visible');
-        }, 2800);
+        toastTimer = setTimeout(() => el.classList.remove('visible'), 2800);
       }
 
-      /* ==================== Tab Navigation ==================== */
       function switchTab(tabName) {
         state.activeTab = tabName;
-        document.querySelectorAll('.tab-panel').forEach(function (panel) {
-          panel.classList.toggle('active', panel.id === 'tab-' + tabName);
-        });
-        document.querySelectorAll('[data-tab-target]').forEach(function (btn) {
-          const isMatch = btn.getAttribute('data-tab-target') === tabName;
-          btn.classList.toggle('active', isMatch);
-        });
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.id === 'tab-' + tabName));
+        document.querySelectorAll('[data-tab-target]').forEach(b => b.classList.toggle('active', b.getAttribute('data-tab-target') === tabName));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
+      document.querySelectorAll('[data-tab-target]').forEach(b => b.addEventListener('click', () => switchTab(b.getAttribute('data-tab-target'))));
+      document.getElementById('brand-home-btn').addEventListener('click', () => switchTab('home'));
+      document.getElementById('header-points-btn').addEventListener('click', () => switchTab('mailbox'));
+      document.querySelectorAll('[data-jump-tab]').forEach(b => b.addEventListener('click', () => {
+        const f = b.getAttribute('data-jump-filter');
+        if (f) setMenuCategory(f);
+        switchTab(b.getAttribute('data-jump-tab'));
+      }));
 
-      document.querySelectorAll('[data-tab-target]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          switchTab(btn.getAttribute('data-tab-target'));
-        });
-      });
-
-      document.getElementById('brand-home-btn').addEventListener('click', function () {
-        switchTab('home');
-      });
-
-      document.getElementById('header-points-btn').addEventListener('click', function () {
-        switchTab('mailbox');
-      });
-
-      document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const targetTab = btn.getAttribute('data-jump-tab');
-          const targetFilter = btn.getAttribute('data-jump-filter');
-          if (targetFilter) {
-            setMenuCategory(targetFilter);
-          }
-          switchTab(targetTab);
-        });
-      });
-
-      /* ==================== Home Waitlist Quick Refresh ==================== */
       document.getElementById('quick-wait-card').addEventListener('click', function () {
-        const samples = [
-          { groups: 2, mins: 8, label: '即時順暢' },
-          { groups: 4, mins: 15, label: '微幅候位' },
-          { groups: 1, mins: 5, label: '可速入座' },
-          { groups: 3, mins: 12, label: '即時順暢' }
-        ];
-        const next = samples.find(function (s) { return s.groups !== state.waitGroups; }) || samples[0];
-        state.waitGroups = next.groups;
-        state.waitMinutes = next.mins;
-        document.getElementById('wait-status-badge').textContent = next.label;
-        document.getElementById('wait-status-text').textContent =
-          '目前現場 ' + next.groups + ' 組・約等 ' + next.mins + ' 分鐘';
-        showToast('已更新門市即時候位：現場 ' + next.groups + ' 組（約 ' + next.mins + ' 分鐘）');
+        const samples = [{ g: 2, m: 8, l: '即時順暢' }, { g: 4, m: 15, l: '微幅候位' }, { g: 1, m: 5, l: '可速入座' }, { g: 3, m: 12, l: '即時順暢' }];
+        const next = samples.find(s => s.g !== state.waitGroups) || samples[0];
+        state.waitGroups = next.g;
+        document.getElementById('wait-status-badge').textContent = next.l;
+        document.getElementById('wait-status-text').textContent = `目前現場 ${next.g} 組・約等 ${next.m} 分鐘`;
+        showToast(`已更新門市即時候位：現場 ${next.g} 組`);
       });
 
-      /* ==================== Tab 2: Menu Rendering & Story Modal ==================== */
-      function setMenuCategory(category) {
-        state.activeCategory = category;
-        document.querySelectorAll('#menu-filter-bar .filter-chip').forEach(function (chip) {
-          const active = chip.getAttribute('data-category') === category;
-          chip.classList.toggle('active', active);
-          chip.setAttribute('aria-selected', active ? 'true' : 'false');
-        });
+      function setMenuCategory(cat) {
+        state.activeCategory = cat;
+        document.querySelectorAll('#menu-filter-bar .filter-chip').forEach(c => c.classList.toggle('active', c.getAttribute('data-category') === cat));
         renderMenuGrid();
       }
-
       function renderMenuGrid() {
         const grid = document.getElementById('menu-grid');
-        const filtered = state.activeCategory === '全部'
-          ? MENU_ITEMS
-          : MENU_ITEMS.filter(function (item) {
-              return item.categories.indexOf(state.activeCategory) !== -1;
-            });
-
-        grid.innerHTML = filtered.map(function (item) {
-          const popularBadge = item.popular ? '<span class="badge-popular">熱門必點</span>' : '';
-          const firstOrigin = '<span class="badge-origin">' + item.originTags[0] + '</span>';
-          const pillsHtml = item.originTags.map(function (tag) {
-            return '<span class="origin-pill">' + tag + '</span>';
-          }).join('');
-
-          return (
-            '<article class="menu-card" data-dish-id="' + item.id + '" tabindex="0" role="button" aria-label="查看 ' + item.name + ' 產地故事">' +
-              '<div class="menu-art-wrap">' +
-                '<div class="menu-badges">' + popularBadge + firstOrigin + '</div>' +
-                SVG_ART[item.artKey] +
-              '</div>' +
-              '<div class="menu-body">' +
-                '<div class="menu-title-row">' +
-                  '<h3 class="menu-title">' + item.name + '</h3>' +
-                  '<span class="menu-price">NT$ ' + item.price + '</span>' +
-                '</div>' +
-                '<p class="menu-summary">' + item.summary + '</p>' +
-                '<div class="menu-origin-pills">' + pillsHtml + '</div>' +
-                '<div class="menu-footer-link">' +
-                  '<span>產地溯源故事</span>' +
-                  '<span>點擊展開 →</span>' +
-                '</div>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
+        const list = state.activeCategory === '全部' ? MENU_ITEMS : MENU_ITEMS.filter(i => i.categories.includes(state.activeCategory));
+        grid.innerHTML = list.map(i => `
+          <article class="menu-card" data-dish-id="${i.id}">
+            <div class="menu-art-wrap">
+              <div class="menu-badges">${i.popular ? '<span class="badge-popular">熱門必點</span>' : ''}<span class="badge-origin">${i.originTags[0]}</span></div>
+              <img src="${DISH_IMAGES[i.artKey]}" alt="${i.name}" loading="lazy" />
+            </div>
+            <div class="menu-body">
+              <div class="menu-title-row"><h3 class="menu-title">${i.name}</h3><span class="menu-price">NT$ ${i.price}</span></div>
+              <p class="menu-summary">${i.summary}</p>
+              <div class="menu-origin-pills">${i.originTags.map(t => `<span class="origin-pill">${t}</span>`).join('')}</div>
+              <div class="menu-footer-link"><span>產地溯源故事</span><span>點擊展開 →</span></div>
+            </div>
+          </article>
+        `).join('');
       }
-
-      document.getElementById('menu-filter-bar').addEventListener('click', function (e) {
+      document.getElementById('menu-filter-bar').addEventListener('click', e => {
         const chip = e.target.closest('.filter-chip');
-        if (!chip) return;
-        setMenuCategory(chip.getAttribute('data-category'));
+        if (chip) setMenuCategory(chip.getAttribute('data-category'));
       });
-
-      function openOriginModal(dishId) {
-        const item = MENU_ITEMS.find(function (d) { return d.id === dishId; });
-        if (!item) return;
-
-        document.getElementById('modal-svg-slot').innerHTML = SVG_ART[item.artKey];
-        document.getElementById('modal-dish-title').textContent = item.name;
-        document.getElementById('modal-dish-price').textContent = 'NT$ ' + item.price;
-        document.getElementById('modal-dish-desc').textContent = item.summary;
-
-        const storiesHtml = item.stories.map(function (key) {
-          const st = ORIGIN_STORIES[key];
-          return (
-            '<div class="story-item">' +
-              '<div class="story-item-head">' +
-                '<span class="story-item-name">' + st.name + '</span>' +
-                '<span class="story-item-km">' + st.km + '</span>' +
-              '</div>' +
-              '<p>' + st.detail + '</p>' +
-            '</div>'
-          );
-        }).join('');
-
-        document.getElementById('modal-stories-list').innerHTML = storiesHtml;
-        document.getElementById('origin-modal').classList.add('open');
-      }
-
-      function closeOriginModal() {
-        document.getElementById('origin-modal').classList.remove('open');
-      }
-
-      document.getElementById('menu-grid').addEventListener('click', function (e) {
+      document.getElementById('menu-grid').addEventListener('click', e => {
         const card = e.target.closest('.menu-card');
         if (!card) return;
-        openOriginModal(card.getAttribute('data-dish-id'));
+        const item = MENU_ITEMS.find(d => d.id === card.getAttribute('data-dish-id'));
+        if (!item) return;
+        document.getElementById('modal-svg-slot').innerHTML = `<img src="${DISH_IMAGES[item.artKey]}" alt="${item.name}" />`;
+        document.getElementById('modal-dish-title').textContent = item.name;
+        document.getElementById('modal-dish-price').textContent = `NT$ ${item.price}`;
+        document.getElementById('modal-dish-desc').textContent = item.summary;
+        document.getElementById('modal-stories-list').innerHTML = item.stories.map(k => `
+          <div class="story-item"><div class="story-item-head"><span class="story-item-name">${ORIGIN_STORIES[k].name}</span><span class="story-item-km">${ORIGIN_STORIES[k].km}</span></div><p>${ORIGIN_STORIES[k].detail}</p></div>
+        `).join('');
+        document.getElementById('origin-modal').classList.add('open');
+      });
+      document.getElementById('modal-close-btn').addEventListener('click', () => document.getElementById('origin-modal').classList.remove('open'));
+      document.getElementById('origin-modal').addEventListener('click', e => { if (e.target.id === 'origin-modal') document.getElementById('origin-modal').classList.remove('open'); });
+      document.getElementById('modal-go-booking-btn').addEventListener('click', () => { document.getElementById('origin-modal').classList.remove('open'); switchTab('booking'); });
+      document.getElementById('modal-go-pickup-btn').addEventListener('click', () => { document.getElementById('origin-modal').classList.remove('open'); switchTab('pickup'); });
+
+      function renderCoupons() {
+        const grid = document.getElementById('coupon-grid');
+        grid.innerHTML = state.coupons.map(c => `
+          <div class="coupon-card ${c.claimed ? 'claimed' : ''}">
+            <div class="coupon-value">${c.value}</div>
+            <div class="coupon-info">
+              <div class="coupon-name">${c.name}</div>
+              <div class="coupon-desc">${c.desc}</div>
+            </div>
+            <button type="button" class="btn-claim-coupon ${c.claimed ? 'claimed' : ''}" data-claim-id="${c.id}" ${c.claimed ? 'disabled' : ''}>
+              ${c.claimed ? '已領取' : '領取'}
+            </button>
+          </div>
+        `).join('');
+
+        const unclaimed = state.coupons.filter(c => !c.claimed).length;
+        document.getElementById('home-coupon-tag').textContent = unclaimed > 0 ? `${unclaimed} 張可領` : '已全數領取';
+
+        const sel = document.getElementById('pickup-coupon-select');
+        const claimedList = state.coupons.filter(c => c.claimed && c.discount > 0);
+        sel.innerHTML = '<option value="none">不使用折價券</option>' +
+          claimedList.map(c => `<option value="${c.id}" ${state.selectedCouponId === c.id ? 'selected' : ''}>${c.name}（折 $${c.discount}）</option>`).join('');
+      }
+      document.getElementById('coupon-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-claim-id]');
+        if (!btn) return;
+        const c = state.coupons.find(x => x.id === btn.getAttribute('data-claim-id'));
+        if (!c || c.claimed) return;
+        c.claimed = true;
+        renderCoupons();
+        renderPickupItems();
+        showToast(`已領取「${c.name}」！可於隨手取直接套用`);
+      });
+      document.getElementById('pickup-coupon-select').addEventListener('change', e => {
+        state.selectedCouponId = e.target.value;
+        renderPickupItems();
       });
 
-      document.getElementById('menu-grid').addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {
-          const card = e.target.closest('.menu-card');
-          if (!card) return;
-          e.preventDefault();
-          openOriginModal(card.getAttribute('data-dish-id'));
-        }
-      });
-
-      document.getElementById('modal-close-btn').addEventListener('click', closeOriginModal);
-      document.getElementById('origin-modal').addEventListener('click', function (e) {
-        if (e.target.id === 'origin-modal') closeOriginModal();
-      });
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') closeOriginModal();
-      });
-
-      document.getElementById('modal-go-booking-btn').addEventListener('click', function () {
-        closeOriginModal();
-        switchTab('booking');
-      });
-
-      document.getElementById('modal-go-pickup-btn').addEventListener('click', function () {
-        closeOriginModal();
-        switchTab('pickup');
-      });
-
-      /* ==================== Tab 3: Online Booking (11:30-20:00 every 30m) ==================== */
       function initBookingForm() {
-        const dateInput = document.getElementById('booking-date');
-        const today = new Date();
-        const yyyy = today.getFullYear();
-        const mm = String(today.getMonth() + 1).padStart(2, '0');
-        const dd = String(today.getDate()).padStart(2, '0');
-        const todayStr = yyyy + '-' + mm + '-' + dd;
-        dateInput.value = todayStr;
-        dateInput.min = todayStr;
-
-        const timeSelect = document.getElementById('booking-time');
-        const slots = [];
-        for (let mins = 11 * 60 + 30; mins <= 20 * 60; mins += 30) {
-          const h = String(Math.floor(mins / 60)).padStart(2, '0');
-          const m = String(mins % 60).padStart(2, '0');
-          slots.push(h + ':' + m);
-        }
-        timeSelect.innerHTML = slots.map(function (slot) {
-          const selected = slot === '12:30' ? ' selected' : '';
-          return '<option value="' + slot + '"' + selected + '>' + slot + '</option>';
-        }).join('');
+        const d = document.getElementById('booking-date');
+        const t = new Date();
+        d.value = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+        const sel = document.getElementById('booking-time');
+        const arr = [];
+        for (let m = 11*60+30; m <= 20*60; m += 30) arr.push(`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);
+        sel.innerHTML = arr.map(s => `<option value="${s}" ${s==='12:30'?'selected':''}>${s}</option>`).join('');
       }
-
-      function updateGuestsDisplay() {
-        document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓';
-      }
-
-      document.getElementById('guests-minus-btn').addEventListener('click', function () {
-        if (state.bookingGuests > 1) {
-          state.bookingGuests -= 1;
-          updateGuestsDisplay();
-        }
-      });
-
-      document.getElementById('guests-plus-btn').addEventListener('click', function () {
-        if (state.bookingGuests < 10) {
-          state.bookingGuests += 1;
-          updateGuestsDisplay();
-        }
-      });
-
-      document.getElementById('booking-form').addEventListener('submit', function (e) {
+      document.getElementById('guests-minus-btn').addEventListener('click', () => { if (state.bookingGuests>1) { state.bookingGuests--; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
+      document.getElementById('guests-plus-btn').addEventListener('click', () => { if (state.bookingGuests<10) { state.bookingGuests++; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
+      document.getElementById('booking-form').addEventListener('submit', e => {
         e.preventDefault();
-        const dateVal = document.getElementById('booking-date').value || '今日';
-        const timeVal = document.getElementById('booking-time').value;
-        const nameVal = (document.getElementById('booking-name').value || '').trim() || '縱谷旅人';
-        const seatEl = document.querySelector('input[name="booking-seat"]:checked');
-        const seatVal = seatEl ? seatEl.value : '縱谷稻浪窗景席';
-        const randomNum = Math.floor(1000 + Math.random() * 9000);
-        const bookingCode = 'RMD-' + randomNum;
-
-        document.getElementById('confirm-code-text').textContent = bookingCode;
-        document.getElementById('confirm-date-text').textContent = dateVal;
-        document.getElementById('confirm-time-text').textContent = timeVal;
+        const code = 'RMD-' + Math.floor(1000 + Math.random()*9000);
+        document.getElementById('confirm-code-text').textContent = code;
+        document.getElementById('confirm-date-text').textContent = document.getElementById('booking-date').value;
+        document.getElementById('confirm-time-text').textContent = document.getElementById('booking-time').value;
         document.getElementById('confirm-guests-text').textContent = state.bookingGuests + ' 位';
-        document.getElementById('confirm-name-seat-text').textContent = nameVal + '（' + seatVal + '）';
-
-        const confirmCard = document.getElementById('booking-confirm-view');
-        confirmCard.classList.remove('hidden');
-        confirmCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        showToast('訂位成功！您的訂位代號：' + bookingCode);
+        document.getElementById('confirm-name-seat-text').textContent = `${document.getElementById('booking-name').value}（${document.querySelector('input[name="booking-seat"]:checked').value}）`;
+        document.getElementById('booking-confirm-view').classList.remove('hidden');
+        showToast('訂位成功！代號：' + code);
       });
-
-      document.getElementById('booking-reset-btn').addEventListener('click', function () {
-        document.getElementById('booking-confirm-view').classList.add('hidden');
-        showToast('可繼續填寫新的一筆訂位預約');
-      });
-
-      /* ==================== Tab 4: Grab & Go (隨手取 + Auto Stock Restore) ==================== */
-      function updateHomePickupStockTag() {
-        const totalStock = state.pickupItems.reduce(function (acc, item) {
-          return acc + item.stock;
-        }, 0);
-        document.getElementById('home-pickup-stock-tag').textContent = '今日尚有 ' + totalStock + ' 份';
-      }
+      document.getElementById('booking-reset-btn').addEventListener('click', () => document.getElementById('booking-confirm-view').classList.add('hidden'));
 
       function renderPickupItems() {
         const container = document.getElementById('pickup-items-container');
-        let totalQty = 0;
-        let totalPrice = 0;
-
-        container.innerHTML = state.pickupItems.map(function (item) {
-          if (item.selectedQty > item.stock) {
-            item.selectedQty = item.stock;
-          }
-          totalQty += item.selectedQty;
-          totalPrice += item.selectedQty * item.price;
-
-          const lowClass = item.stock <= 3 ? ' low' : '';
-          const stockText = item.stock > 0 ? '剩餘庫存 ' + item.stock + ' 份' : '本場次已完售 (0 份)';
-
-          return (
-            '<div class="pickup-item-card" data-pickup-id="' + item.id + '">' +
-              '<div class="pickup-item-info">' +
-                '<div class="pickup-item-title">' + item.name + '</div>' +
-                '<div class="pickup-item-sub">' + item.sub + '</div>' +
-                '<div class="pickup-meta-row">' +
-                  '<span class="pickup-price">NT$ ' + item.price + '</span>' +
-                  '<span class="stock-pill' + lowClass + '" data-stock-id="' + item.id + '">' + stockText + '</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="qty-control">' +
-                '<button type="button" class="qty-btn" data-qty-action="minus" data-item-id="' + item.id + '" ' +
-                  (item.selectedQty <= 0 ? 'disabled' : '') + ' aria-label="減少 ' + item.name + ' 數量">−</button>' +
-                '<span class="qty-num">' + item.selectedQty + '</span>' +
-                '<button type="button" class="qty-btn" data-qty-action="plus" data-item-id="' + item.id + '" ' +
-                  (item.selectedQty >= item.stock ? 'disabled' : '') + ' aria-label="增加 ' + item.name + ' 數量">+</button>' +
-              '</div>' +
-            '</div>'
-          );
+        let qty = 0, subTotal = 0;
+        container.innerHTML = state.pickupItems.map(p => {
+          qty += p.selectedQty; subTotal += p.selectedQty * p.price;
+          return `
+            <div class="pickup-item-card">
+              <img class="pickup-thumb" src="${DISH_IMAGES[p.artKey]}" alt="${p.name}" />
+              <div class="pickup-item-info">
+                <div class="pickup-item-title">${p.name}</div>
+                <div class="pickup-item-sub">${p.sub}</div>
+                <div class="pickup-meta-row">
+                  <span class="pickup-price">NT$ ${p.price}</span>
+                  <span class="stock-pill ${p.stock<=3?'low':''}">${p.stock>0?'剩餘庫存 '+p.stock+' 份':'已完售'}</span>
+                </div>
+              </div>
+              <div class="qty-control">
+                <button type="button" class="qty-btn" data-qty-action="minus" data-item-id="${p.id}" ${p.selectedQty<=0?'disabled':''}>−</button>
+                <span class="qty-num">${p.selectedQty}</span>
+                <button type="button" class="qty-btn" data-qty-action="plus" data-item-id="${p.id}" ${p.selectedQty>=p.stock?'disabled':''}>+</button>
+              </div>
+            </div>`;
         }).join('');
 
-        document.getElementById('pickup-selected-count').textContent = String(totalQty);
-        document.getElementById('pickup-total-price').textContent = 'NT$ ' + totalPrice;
-        updateHomePickupStockTag();
-      }
+        let discount = 0;
+        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed);
+        if (c && subTotal >= c.minSpend) discount = c.discount;
+        const finalPrice = Math.max(0, subTotal - discount);
 
+        document.getElementById('pickup-selected-count').textContent = qty;
+        document.getElementById('pickup-total-price').textContent = 'NT$ ' + finalPrice;
+        document.getElementById('pickup-discount-note').textContent = discount > 0 ? `已套用折價券：折抵 -NT$ ${discount}` : '';
+        document.getElementById('home-pickup-stock-tag').textContent = '今日尚有 ' + state.pickupItems.reduce((a,b)=>a+b.stock,0) + ' 份';
+      }
       function renderPickupOrders() {
-        const listEl = document.getElementById('pickup-orders-list');
-        if (state.pickupOrders.length === 0) {
-          listEl.innerHTML =
-            '<div style="padding: 22px 14px; text-align: center; background: var(--bg-apricot-soft); border: 1px dashed var(--border-warm); border-radius: 12px; color: var(--ink-muted); font-size: 13.5px;">' +
-              '目前尚無隨手取訂單。選擇左側場次與餐盒後即可產生專屬取餐碼！' +
-            '</div>';
+        const list = document.getElementById('pickup-orders-list');
+        if (!state.pickupOrders.length) {
+          list.innerHTML = '<div style="padding:20px; text-align:center; background:var(--bg-apricot-soft); border:1px dashed var(--border-warm); border-radius:12px; color:var(--ink-muted); font-size:13.5px;">目前尚無隨手取訂單</div>';
           return;
         }
-
-        listEl.innerHTML = state.pickupOrders.map(function (order) {
-          const isCancelled = order.status === 'cancelled';
-          const itemsSummary = order.items.map(function (it) {
-            return it.name + ' × ' + it.qty;
-          }).join('、');
-
-          return (
-            '<div class="order-ticket' + (isCancelled ? ' cancelled' : '') + '" data-order-code="' + order.code + '">' +
-              '<div class="ticket-top">' +
-                '<span class="ticket-code">取餐碼 ' + order.code + '</span>' +
-                '<span class="ticket-status' + (isCancelled ? ' cancelled' : '') + '">' +
-                  (isCancelled ? '已取消・庫存已回補' : '待取餐') +
-                '</span>' +
-              '</div>' +
-              '<div class="ticket-slot">取餐場次：' + order.slot + '</div>' +
-              '<div class="ticket-items">' + itemsSummary + '</div>' +
-              '<div class="ticket-footer">' +
-                '<strong style="font-size: 14.5px; color: var(--deep-green);">合計 NT$ ' + order.total + '</strong>' +
-                (!isCancelled
-                  ? '<button type="button" class="btn-cancel-order" data-cancel-code="' + order.code + '">取消訂單並回補庫存</button>'
-                  : '<span style="font-size: 12px; color: var(--ink-muted);">已釋出預留份數</span>') +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
+        list.innerHTML = state.pickupOrders.map(o => `
+          <div class="order-ticket ${o.status==='cancelled'?'cancelled':''}">
+            <div class="ticket-top"><span class="ticket-code">取餐碼 ${o.code}</span><span class="ticket-status ${o.status==='cancelled'?'cancelled':''}">${o.status==='cancelled'?'已取消・庫存已回補':'待取餐'}</span></div>
+            <div class="ticket-slot">取餐場次：${o.slot}</div>
+            <div class="ticket-items">${o.items.map(i=>i.name+' × '+i.qty).join('、')}</div>
+            <div class="ticket-footer"><strong>合計 NT$ ${o.total}</strong>${o.status!=='cancelled'?`<button type="button" class="btn-cancel-order" data-cancel-code="${o.code}">取消並回補庫存</button>`:''}</div>
+          </div>
+        `).join('');
       }
-
-      document.getElementById('pickup-items-container').addEventListener('click', function (e) {
+      document.getElementById('pickup-items-container').addEventListener('click', e => {
         const btn = e.target.closest('[data-qty-action]');
         if (!btn) return;
-        const itemId = btn.getAttribute('data-item-id');
-        const action = btn.getAttribute('data-qty-action');
-        const item = state.pickupItems.find(function (p) { return p.id === itemId; });
-        if (!item) return;
-
-        if (action === 'plus' && item.selectedQty < item.stock) {
-          item.selectedQty += 1;
-        } else if (action === 'minus' && item.selectedQty > 0) {
-          item.selectedQty -= 1;
-        }
+        const item = state.pickupItems.find(p => p.id === btn.getAttribute('data-item-id'));
+        if (btn.getAttribute('data-qty-action') === 'plus' && item.selectedQty < item.stock) item.selectedQty++;
+        if (btn.getAttribute('data-qty-action') === 'minus' && item.selectedQty > 0) item.selectedQty--;
         renderPickupItems();
       });
-
-      document.getElementById('submit-pickup-btn').addEventListener('click', function () {
-        const chosen = state.pickupItems.filter(function (p) { return p.selectedQty > 0; });
-        if (chosen.length === 0) {
-          showToast('請至少選擇 1 份隨手取餐盒再下單');
-          return;
-        }
-
-        const slot = document.getElementById('pickup-slot-select').value;
-        let orderTotal = 0;
-        const orderLines = chosen.map(function (p) {
-          const qty = p.selectedQty;
-          p.stock -= qty;
-          p.selectedQty = 0;
-          orderTotal += qty * p.price;
-          return { id: p.id, name: p.name, qty: qty };
-        });
-
-        state.orderSeq += 1;
-        const pickupCode = 'PU-' + state.orderSeq;
-        state.pickupOrders.unshift({
-          code: pickupCode,
-          slot: slot,
-          items: orderLines,
-          total: orderTotal,
-          status: 'active'
-        });
-
-        // Default select 1 on first available item only if user wants another quick order? Keep 0 so exact stock numbers are crystal clear.
+      document.getElementById('submit-pickup-btn').addEventListener('click', () => {
+        const chosen = state.pickupItems.filter(p => p.selectedQty > 0);
+        if (!chosen.length) return showToast('請至少選擇 1 份餐盒');
+        let sub = 0;
+        const lines = chosen.map(p => { const q = p.selectedQty; p.stock -= q; p.selectedQty = 0; sub += q * p.price; return { id: p.id, name: p.name, qty: q }; });
+        let discount = 0;
+        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed);
+        if (c && sub >= c.minSpend) discount = c.discount;
+        state.orderSeq++;
+        const code = 'PU-' + state.orderSeq;
+        state.pickupOrders.unshift({ code, slot: document.getElementById('pickup-slot-select').value, items: lines, total: Math.max(0, sub - discount), status: 'active' });
+        state.selectedCouponId = 'none';
+        renderCoupons();
         renderPickupItems();
         renderPickupOrders();
-        showToast('隨手取預訂成功！取餐碼：' + pickupCode);
+        showToast('預訂成功！取餐碼：' + code);
       });
-
-      document.getElementById('pickup-orders-list').addEventListener('click', function (e) {
-        const cancelBtn = e.target.closest('[data-cancel-code]');
-        if (!cancelBtn) return;
-        const code = cancelBtn.getAttribute('data-cancel-code');
-        const order = state.pickupOrders.find(function (o) { return o.code === code; });
-        if (!order || order.status === 'cancelled') return;
-
-        let restoredCount = 0;
-        order.items.forEach(function (line) {
-          const targetItem = state.pickupItems.find(function (p) { return p.id === line.id; });
-          if (targetItem) {
-            targetItem.stock += line.qty;
-            restoredCount += line.qty;
-          }
-        });
-        order.status = 'cancelled';
-
+      document.getElementById('pickup-orders-list').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cancel-code]');
+        if (!btn) return;
+        const o = state.pickupOrders.find(x => x.code === btn.getAttribute('data-cancel-code'));
+        if (!o || o.status === 'cancelled') return;
+        o.items.forEach(line => { const t = state.pickupItems.find(p => p.id === line.id); if (t) t.stock += line.qty; });
+        o.status = 'cancelled';
         renderPickupItems();
         renderPickupOrders();
-        showToast('已取消訂單 ' + code + '，自動回補 +' + restoredCount + ' 份庫存');
+        showToast('已取消訂單並自動回補庫存');
       });
 
-      /* ==================== Tab 5: Member Mailbox & +50 pt Gamified Survey ==================== */
-      function toggleMailBody(toggleBtnId, bodyId) {
-        const btn = document.getElementById(toggleBtnId);
-        const body = document.getElementById(bodyId);
-        const isOpen = body.classList.toggle('open');
-        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-      }
-
-      document.getElementById('survey-mail-toggle').addEventListener('click', function () {
-        toggleMailBody('survey-mail-toggle', 'survey-mail-body');
+      document.getElementById('survey-mail-toggle').addEventListener('click', () => {
+        document.getElementById('survey-mail-body').classList.toggle('open');
       });
-
-      document.getElementById('welcome-mail-toggle').addEventListener('click', function () {
-        toggleMailBody('welcome-mail-toggle', 'welcome-mail-body');
-      });
-
-      const STAR_LABELS = {
-        1: '1 星・有待加強',
-        2: '2 星・尚可接受',
-        3: '3 星・風味不錯',
-        4: '4 星・十分喜歡',
-        5: '5 星極致推薦'
-      };
-
-      document.getElementById('survey-star-group').addEventListener('click', function (e) {
+      document.getElementById('survey-star-group').addEventListener('click', e => {
         if (state.surveyCompleted) return;
-        const starBtn = e.target.closest('.star-btn');
-        if (!starBtn) return;
-        const val = Number(starBtn.getAttribute('data-star'));
-        state.surveyStar = val;
-
-        document.querySelectorAll('#survey-star-group .star-btn').forEach(function (btn) {
-          const s = Number(btn.getAttribute('data-star'));
-          btn.classList.toggle('selected', s <= val);
-        });
-        document.getElementById('star-score-label').textContent = STAR_LABELS[val] || (val + ' 星');
+        const b = e.target.closest('.star-btn');
+        if (!b) return;
+        const v = Number(b.getAttribute('data-star'));
+        state.surveyStar = v;
+        document.querySelectorAll('#survey-star-group .star-btn').forEach(x => x.classList.toggle('selected', Number(x.getAttribute('data-star')) <= v));
+        document.getElementById('star-score-label').textContent = v + ' 星推薦';
       });
-
-      function updatePointsUI() {
-        const ptText = state.points + ' pt';
-        document.getElementById('mailbox-points-value').textContent = ptText;
-        document.getElementById('header-points-text').textContent = ptText;
-
-        const badge = document.getElementById('mailbox-points-badge');
-        badge.classList.add('bump');
-        setTimeout(function () {
-          badge.classList.remove('bump');
-        }, 320);
-      }
-
-      document.getElementById('flavor-survey-form').addEventListener('submit', function (e) {
+      document.getElementById('flavor-survey-form').addEventListener('submit', e => {
         e.preventDefault();
         if (state.surveyCompleted) return;
-
         state.surveyCompleted = true;
         state.points += 50;
-        updatePointsUI();
-
-        const statusPill = document.getElementById('survey-mail-status');
-        statusPill.textContent = '已回報・獎勵已領取';
-        statusPill.classList.add('completed');
-
-        const submitBtn = document.getElementById('survey-submit-btn');
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.55';
-        submitBtn.style.cursor = 'not-allowed';
-        submitBtn.innerHTML = '<span>已回報・獎勵已領取 (+50 pt)</span>';
-
-        document.querySelectorAll('#flavor-survey-form input, #survey-star-group .star-btn').forEach(function (el) {
-          el.disabled = true;
-        });
-
+        document.getElementById('mailbox-points-value').textContent = state.points + ' pt';
+        document.getElementById('header-points-text').textContent = state.points + ' pt';
+        document.getElementById('mailbox-points-badge').classList.add('bump');
+        setTimeout(() => document.getElementById('mailbox-points-badge').classList.remove('bump'), 320);
+        const pill = document.getElementById('survey-mail-status');
+        pill.textContent = '已回報・獎勵已領取'; pill.classList.add('completed');
+        document.getElementById('survey-submit-btn').disabled = true;
         document.getElementById('survey-reward-banner').classList.add('show');
-        document.getElementById('header-mail-dot').classList.add('hidden');
-        document.getElementById('mobile-mail-dot').classList.add('hidden');
-        document.getElementById('desktop-mail-dot').classList.add('hidden');
-
-        showToast('問卷回報完成！獲得 +50 揉米點數（目前 50 pt）');
+        ['header-mail-dot','mobile-mail-dot','desktop-mail-dot'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        showToast('問卷回報完成！獲得 +50 揉米點數');
       });
 
-      /* ==================== Initial Boot ==================== */
       initBookingForm();
-      updateGuestsDisplay();
       renderMenuGrid();
+      renderCoupons();
       renderPickupItems();
       renderPickupOrders();
     });
