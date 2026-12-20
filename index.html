@@ -110,6 +110,7 @@
       box-shadow: 0 6px 16px rgba(217, 83, 47, 0.28); transition: background 0.18s ease, transform 0.15s ease;
     }
     .btn-primary:hover { background: var(--terracotta-hover); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
     .btn-secondary-light {
       display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 11px 18px;
       border-radius: 999px; background: rgba(245, 239, 228, 0.13); border: 1px solid rgba(230, 211, 163, 0.45);
@@ -150,13 +151,9 @@
     .quick-cards-section { margin-top: 18px; }
     .quick-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .quick-card {
-      background: #FAF7F2;
-      border: 1.5px solid #B7C8BC;
-      border-radius: 18px;
-      padding: 20px 20px 18px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-      text-align: left;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      background: #FAF7F2; border: 1.5px solid #B7C8BC; border-radius: 18px;
+      padding: 20px 20px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+      text-align: left; transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
     }
     .quick-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--deep-green); }
     .quick-card.task-pending { border-color: #E7B9A8; background: #FFFDFB; }
@@ -169,7 +166,7 @@
     .quick-tag.wheat-pill { background: #ECE2CE; color: #5C4E34; }
     .quick-tag.alert-pill { background: #C84B28; color: #FFFFFF; display: inline-flex; align-items: center; gap: 6px; }
     .quick-tag.alert-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #FFD6C9; }
-    .quick-card-title { font-size: 21px; font-weight: 800; color: #1B2821; margin-bottom: 4px; letter-spacing: 0.01em; }
+    .quick-card-title { font-size: 21px; font-weight: 800; color: #1B2821; margin-bottom: 4px; }
     .quick-card-meta { font-size: 14px; color: #5B6A62; line-height: 1.45; }
     .quick-card-meta.alert-text { color: #C44725; font-weight: 700; }
 
@@ -295,6 +292,15 @@
       display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-radius: 10px;
       border: 1.5px solid var(--border-warm); background: var(--bg-apricot-soft); font-size: 13px; font-weight: 700; cursor: pointer;
     }
+    .wait-status-card {
+      background: linear-gradient(135deg, #FFFDF9 0%, #FBF3E6 100%);
+      border: 1.5px solid #E5C7A8; border-radius: var(--radius-lg); padding: 16px 18px;
+      box-shadow: var(--shadow-soft);
+    }
+    .wait-status-label { display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink-muted); }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--terracotta); animation: pulse 1.6s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.85); } }
+    .wait-status-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
     .booking-confirm-card {
       background: linear-gradient(160deg, #234232 0%, #2d533f 100%); color: var(--bg-apricot);
       border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: var(--shadow-soft);
@@ -391,7 +397,7 @@
       color: var(--deep-green); padding: 4px 14px; border-radius: 999px; font-size: 22px; font-weight: 900; margin-top: 4px;
     }
     .survey-tip-banner {
-      margin-top: 12px; background: #2A4D3B; color: #E8F2EB; border-radius: 14px;
+      margin-bottom: 16px; background: #2A4D3B; color: #E8F2EB; border-radius: 14px;
       padding: 13px 16px; font-size: 13.5px; font-weight: 600; display: flex; align-items: center; gap: 8px;
     }
 
@@ -407,10 +413,10 @@
 
     .coupon-segmented {
       display: inline-flex; background: #F1ECE3; border: 1px solid var(--border-warm);
-      border-radius: 999px; padding: 4px; gap: 4px;
+      border-radius: 999px; padding: 4px; gap: 4px; flex-wrap: wrap;
     }
     .coupon-seg-btn {
-      padding: 8px 18px; border-radius: 999px; font-size: 14px; font-weight: 800; color: var(--ink-muted);
+      padding: 8px 14px; border-radius: 999px; font-size: 13.5px; font-weight: 800; color: var(--ink-muted);
       transition: all 0.18s ease; white-space: nowrap;
     }
     .coupon-seg-btn.active { background: #2A4D3B; color: #FFFFFF; }
@@ -420,6 +426,7 @@
       background: #FAF6EE; border: 1px solid #E3DAC9; border-radius: 18px;
       padding: 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px;
     }
+    .coupon-tile.used { opacity: 0.62; background: #F0ECE4; }
     .coupon-tile-left { min-width: 0; flex: 1; }
     .coupon-tag {
       display: inline-block; font-size: 12px; font-weight: 800; padding: 3px 10px;
@@ -427,6 +434,7 @@
     }
     .coupon-tag.preview { background: #EFE2BD; color: #5E4E24; }
     .coupon-tag.discount { background: #F3DDD5; color: #B8492A; }
+    .coupon-tag.redeem { background: #DCE6DE; color: #234232; }
     .coupon-tile-title { font-size: 17px; font-weight: 900; color: #1B2821; margin-bottom: 4px; }
     .coupon-tile-desc { font-size: 13px; color: #5A6860; line-height: 1.45; }
     .coupon-tile-exp { font-size: 12.5px; color: #3B5A49; font-weight: 700; margin-top: 6px; }
@@ -436,9 +444,14 @@
       padding: 10px 18px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
     }
     .btn-coupon-claim:hover { background: #B13E1E; }
+    .btn-coupon-claim:disabled { background: #C8BEB0; cursor: not-allowed; }
     .btn-coupon-barcode {
       background: #2A4D3B; color: #fff; font-size: 14px; font-weight: 800;
       padding: 10px 18px; border-radius: 999px; white-space: nowrap; flex-shrink: 0;
+    }
+    .btn-coupon-used {
+      background: #CFC7BA; color: #544E45; font-size: 13px; font-weight: 800;
+      padding: 9px 16px; border-radius: 999px; white-space: nowrap; flex-shrink: 0; cursor: default;
     }
 
     .coupon-empty-box {
@@ -573,7 +586,7 @@
             </div>
             <div>
               <h2 class="quick-card-title">線上訂位</h2>
-              <p class="quick-card-meta">每30分一檔・單人/聚餐</p>
+              <p class="quick-card-meta">每30分一檔・即時顯示候位組數</p>
             </div>
           </button>
 
@@ -595,7 +608,7 @@
             </div>
             <div>
               <h2 class="quick-card-title">商品券中心</h2>
-              <p class="quick-card-meta">一鍵領券・7-11聯名預告</p>
+              <p class="quick-card-meta">領券・點數兌換・核銷條碼</p>
             </div>
           </button>
 
@@ -657,7 +670,7 @@
       <div class="section-head">
         <div>
           <h2>線上訂位・縱谷創生店內用席</h2>
-          <p>提供 11:30–20:00 每 30 分鐘梯次預約，為您保留池上稻香與茶韻慢食時光。</p>
+          <p>提供 11:30–20:00 每 30 分鐘梯次預約，即時同步顯示門市候位組數。</p>
         </div>
       </div>
       <div class="two-col-layout">
@@ -686,6 +699,15 @@
           </form>
         </div>
         <div style="display:flex; flex-direction:column; gap:16px;">
+          <!-- 即時候位狀態卡 -->
+          <div class="wait-status-card">
+            <div class="wait-status-label"><span class="live-dot"></span><span>目前門市即時候位狀態</span></div>
+            <div class="wait-status-row">
+              <strong id="booking-wait-count" style="font-size:26px; font-weight:900; color:var(--terracotta);">3 組</strong>
+              <span id="booking-wait-eta" style="font-size:13.5px; font-weight:700; color:var(--deep-green);">預估等候約 15 分鐘</span>
+            </div>
+          </div>
+
           <div id="booking-confirm-view" class="booking-confirm-card hidden">
             <div class="confirm-badge">✓ 訂位已確認保留</div>
             <div class="confirm-code" id="confirm-code-text">RMD-0000</div>
@@ -706,7 +728,7 @@
             <ul class="info-list">
               <li>北距池上米倉 12km、南距鹿野高台 18km。</li>
               <li>座位保留 10 分鐘；趕熱氣球光雕音樂會可搭配「隨手取」。</li>
-              <li>入座用餐後可開啟「會員郵箱」回填調查領 +50 pt。</li>
+              <li>送出預約後即時候位組數將自動 +1 同步更新。</li>
             </ul>
           </div>
         </div>
@@ -718,7 +740,7 @@
       <div class="section-head">
         <div>
           <h2>限量隨手取・縱谷快取專區</h2>
-          <p>選定專屬出爐場次線上預留，可套用已領取折價券；取消訂單將自動回補現場庫存。</p>
+          <p>選定專屬出爐場次線上預留，可套用已領取折價券（核銷後自動標記已使用）；取消訂單自動回補現場庫存。</p>
         </div>
       </div>
       <div class="two-col-layout">
@@ -738,7 +760,7 @@
           <div class="pickup-items-list" id="pickup-items-container"></div>
 
           <div class="pickup-coupon-box">
-            <label for="pickup-coupon-select">🎟 套用折價券（請先至「會員郵箱」領取）</label>
+            <label for="pickup-coupon-select">🎟 套用折價券（使用後自動核銷）</label>
             <select id="pickup-coupon-select" class="form-control" style="padding:8px 10px; font-size:13.5px; font-weight:700;">
               <option value="none">不使用折價券</option>
             </select>
@@ -760,12 +782,12 @@
       </div>
     </section>
 
-    <!-- 5. 會員郵箱 + 商品優惠券包 (仿 7-11 實用票券機制) -->
+    <!-- 5. 會員郵箱 + 商品優惠券包 (仿 7-11 實用票券機制 + 點數兌換) -->
     <section id="tab-mailbox" class="tab-panel">
       <div class="section-head">
         <div>
-          <h2>會員郵箱・票券夾與風味任務</h2>
-          <p>領取花東縱谷專屬票券，參與米食風味共創累積揉米點數。</p>
+          <h2>會員郵箱・點數兌換與票券夾</h2>
+          <p>填寫風味調查賺取點數，並可直接在「點數兌換」換取折價券或飲品券，形成完整會員閉環。</p>
         </div>
       </div>
 
@@ -773,27 +795,28 @@
         <div class="points-badge-wrap">
           <div class="points-medal">★</div>
           <div>
-            <div class="points-label">揉米點數餘額徽章</div>
+            <div class="points-label">揉米點數餘額（可兌換折價券）</div>
             <div class="points-balance-badge"><span id="mailbox-points-value">0 pt</span></div>
           </div>
         </div>
-        <div style="font-size:12.5px; color:rgba(245,239,228,0.88);">支援核銷條碼出示與隨手取折抵</div>
+        <div style="font-size:12.5px; color:rgba(245,239,228,0.88);">填問卷賺 +50 pt → 立即換好禮券</div>
       </div>
 
       <div class="survey-tip-banner" id="survey-tip-banner">
-        💡 填寫下方「內部郵箱調查任務」即可立即獲得 <strong>+50 揉米點數</strong>！
+        💡 填寫下方「內部郵箱調查任務」即可獲得 <strong>+50 揉米點數</strong>，並馬上在下方兌換專屬好禮！
       </div>
 
       <!-- 商品優惠券包 -->
       <div class="coupon-pack-card" id="coupon-pack-section">
         <div class="coupon-pack-head">
           <div>
-            <h3 class="coupon-pack-title">🎟️ 商品優惠券包（仿 7-11 實用票券機制）</h3>
-            <p class="coupon-pack-sub">領取後自動收入我的可用票券，含東部特色 7-11 跨界聯名預告券</p>
+            <h3 class="coupon-pack-title">🎟️ 會員票券中心（仿 7-11 實用票券機制）</h3>
+            <p class="coupon-pack-sub">支援免費領券、點數兌換，並於隨手取結帳時自動核銷</p>
           </div>
           <div class="coupon-segmented" role="tablist">
             <button type="button" class="coupon-seg-btn" id="seg-mine-btn" data-coupon-tab="mine">我的票券 (2)</button>
             <button type="button" class="coupon-seg-btn active" id="seg-claim-btn" data-coupon-tab="claim">可領取 (2)</button>
+            <button type="button" class="coupon-seg-btn" id="seg-redeem-btn" data-coupon-tab="redeem">點數兌換 (2)</button>
           </div>
         </div>
         <div id="coupon-pack-body"></div>
@@ -831,11 +854,11 @@
                 </div>
               </div>
               <div class="survey-submit-wrap">
-                <span style="font-size:12.5px; color:var(--ink-muted);">提交後點數立即匯入餘額徽章</span>
+                <span style="font-size:12.5px; color:var(--ink-muted);">提交後點數立即匯入餘額，可直接換券</span>
                 <button type="submit" class="btn-primary" id="survey-submit-btn">送出調查並領取 +50 pt</button>
               </div>
             </form>
-            <div class="survey-reward-banner" id="survey-reward-banner">✓ 感謝回報！已發放 +50 揉米點數（目前餘額 50 pt）。</div>
+            <div class="survey-reward-banner" id="survey-reward-banner">✓ 感謝回報！已發放 +50 揉米點數，快去上方「點數兌換」換券吧！</div>
           </div>
         </article>
       </div>
@@ -932,10 +955,14 @@
         surveyStar: 5,
         surveyCompleted: false,
         coupons: [
-          { id: 'mine-1', tag: '折 $10', tagType: 'discount', title: '池上米單盤 10 元折價券', desc: '任選 40 元以上壽司盤皆可折抵', exp: '2026/12/31 到期', code: 'RMD-RICE10-8821', discount: 10, minSpend: 40, claimed: true },
-          { id: 'mine-2', tag: '85 折', tagType: 'discount', title: '熱氣球限定組合 85 折券', desc: '適用鹿野熱氣球限定盤與隨手取野餐盒', exp: '2026/12/31 到期', code: 'RMD-BALL85-4419', discount: 30, minSpend: 200, claimed: true },
-          { id: 'claim-1', tag: '7-11 聯名預告', tagType: 'preview', title: '東部特色 7-11 聯名雙向導流券', desc: '憑縱谷特色 7-11 消費小白單，來店點餐現折 15 元（中後期聯名預告）', exp: '2026/12/31 到期', code: '711-EAST15-9023', discount: 15, minSpend: 100, claimed: false },
-          { id: 'claim-2', tag: '折 $20', tagType: 'discount', title: '18–25 歲學生／新鮮人滿 200 折 20 元', desc: '平日午晚餐或揪團聚餐結帳出示條碼即可折抵', exp: '2026/12/31 到期', code: 'RMD-STU20-6634', discount: 20, minSpend: 200, claimed: false }
+          { id: 'mine-1', tag: '折 $10', tagType: 'discount', title: '池上米單盤 10 元折價券', desc: '任選 40 元以上餐點皆可折抵', exp: '2026/12/31 到期', code: 'RMD-RICE10-8821', discount: 10, minSpend: 40, claimed: true, used: false },
+          { id: 'mine-2', tag: '折 $30', tagType: 'discount', title: '熱氣球限定組合 30 元折價券', desc: '適用鹿野熱氣球限定盤與隨手取野餐盒', exp: '2026/12/31 到期', code: 'RMD-BALL30-4419', discount: 30, minSpend: 200, claimed: true, used: false },
+          { id: 'claim-1', tag: '7-11 聯名預告', tagType: 'preview', title: '東部特色 7-11 聯名雙向導流券', desc: '憑縱谷特色 7-11 消費小白單，來店點餐現折 15 元', exp: '2026/12/31 到期', code: '711-EAST15-9023', discount: 15, minSpend: 100, claimed: false, used: false },
+          { id: 'claim-2', tag: '折 $20', tagType: 'discount', title: '18–25 歲學生／新鮮人滿 200 折 20 元', desc: '平日午晚餐或揪團聚餐結帳出示條碼即可折抵', exp: '2026/12/31 到期', code: 'RMD-STU20-6634', discount: 20, minSpend: 200, claimed: false, used: false }
+        ],
+        redeemCatalog: [
+          { id: 'rd-1', cost: 30, tag: '30 pt 兌換', title: '隨手取 15 元現折券', desc: '不限時段消費滿 150 元即可折抵（兌換後直接匯入我的票券）', discount: 15, minSpend: 150 },
+          { id: 'rd-2', cost: 50, tag: '50 pt 兌換', title: '冷萃鹿野紅烏龍免費兌換券', desc: '現場出示條碼或隨手取加點免費贈送乙瓶（市價 60 元）', discount: 60, minSpend: 180 }
         ],
         selectedCouponId: 'none',
         pickupItems: [
@@ -954,6 +981,18 @@
         el.classList.add('visible');
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => el.classList.remove('visible'), 3000);
+      }
+
+      function syncPointsDisplay() {
+        document.getElementById('mailbox-points-value').textContent = state.points + ' pt';
+        document.getElementById('header-points-text').textContent = state.points + ' pt';
+      }
+
+      function syncWaitDisplay() {
+        const eta = Math.max(5, state.waitGroups * 5);
+        document.getElementById('home-wait-pill').textContent = `候位 ${state.waitGroups} 組`;
+        document.getElementById('booking-wait-count').textContent = `${state.waitGroups} 組`;
+        document.getElementById('booking-wait-eta').textContent = `預估等候約 ${eta} 分鐘`;
       }
 
       function switchTab(tabName) {
@@ -1034,17 +1073,21 @@
       document.getElementById('modal-go-booking-btn').addEventListener('click', () => { document.getElementById('origin-modal').classList.remove('open'); switchTab('booking'); });
       document.getElementById('modal-go-pickup-btn').addEventListener('click', () => { document.getElementById('origin-modal').classList.remove('open'); switchTab('pickup'); });
 
-      /* 7-11 Coupon Pack Logic */
+      /* 7-11 Coupon Pack + Point Redeem Logic */
       function renderCouponPack() {
         const mineList = state.coupons.filter(c => c.claimed);
+        const usableMine = mineList.filter(c => !c.used);
         const claimList = state.coupons.filter(c => !c.claimed);
 
         const mineBtn = document.getElementById('seg-mine-btn');
         const claimBtn = document.getElementById('seg-claim-btn');
-        mineBtn.textContent = `我的票券 (${mineList.length})`;
+        const redeemBtn = document.getElementById('seg-redeem-btn');
+        mineBtn.textContent = `我的票券 (${usableMine.length})`;
         claimBtn.textContent = `可領取 (${claimList.length})`;
+        redeemBtn.textContent = `點數兌換 (${state.redeemCatalog.length})`;
         mineBtn.classList.toggle('active', state.couponSubTab === 'mine');
         claimBtn.classList.toggle('active', state.couponSubTab === 'claim');
+        redeemBtn.classList.toggle('active', state.couponSubTab === 'redeem');
 
         const body = document.getElementById('coupon-pack-body');
         if (state.couponSubTab === 'claim') {
@@ -1070,22 +1113,39 @@
               </div>
             `).join('') + `</div>`;
           }
+        } else if (state.couponSubTab === 'redeem') {
+          body.innerHTML = `<div class="coupon-grid">` + state.redeemCatalog.map(r => {
+            const canAfford = state.points >= r.cost;
+            return `
+              <div class="coupon-tile">
+                <div class="coupon-tile-left">
+                  <span class="coupon-tag redeem">${r.tag}</span>
+                  <div class="coupon-tile-title">${r.title}</div>
+                  <div class="coupon-tile-desc">${r.desc}</div>
+                </div>
+                <button type="button" class="btn-coupon-claim" data-redeem-id="${r.id}" ${canAfford ? '' : 'disabled'}>${canAfford ? '兌換' : '點數不足'}</button>
+              </div>
+            `;
+          }).join('') + `</div>`;
         } else {
           body.innerHTML = `<div class="coupon-grid">` + mineList.map(c => `
-            <div class="coupon-tile">
+            <div class="coupon-tile ${c.used ? 'used' : ''}">
               <div class="coupon-tile-left">
                 <span class="coupon-tag ${c.tagType}">${c.tag}</span>
                 <div class="coupon-tile-title">${c.title}</div>
                 <div class="coupon-tile-desc">${c.desc}</div>
-                <div class="coupon-tile-exp">${c.exp}</div>
+                <div class="coupon-tile-exp">${c.used ? '已於隨手取核銷使用' : c.exp}</div>
               </div>
-              <button type="button" class="btn-coupon-barcode" data-show-barcode="${c.id}">出示條碼</button>
+              ${c.used
+                ? '<span class="btn-coupon-used">已使用</span>'
+                : `<button type="button" class="btn-coupon-barcode" data-show-barcode="${c.id}">出示條碼</button>`}
             </div>
           `).join('') + `</div>`;
         }
 
         const sel = document.getElementById('pickup-coupon-select');
-        const usable = mineList.filter(c => c.discount > 0);
+        const usable = mineList.filter(c => !c.used && c.discount > 0);
+        if (!usable.some(c => c.id === state.selectedCouponId)) state.selectedCouponId = 'none';
         sel.innerHTML = '<option value="none">不使用折價券</option>' +
           usable.map(c => `<option value="${c.id}" ${state.selectedCouponId === c.id ? 'selected' : ''}>${c.title}（折 $${c.discount}）</option>`).join('');
       }
@@ -1106,6 +1166,30 @@
           renderCouponPack();
           renderPickupItems();
           showToast(`已領取「${c.title}」並移入我的可用票券！`);
+          return;
+        }
+        const redeemBtn = e.target.closest('[data-redeem-id]');
+        if (redeemBtn) {
+          const r = state.redeemCatalog.find(x => x.id === redeemBtn.getAttribute('data-redeem-id'));
+          if (!r || state.points < r.cost) return;
+          state.points -= r.cost;
+          state.coupons.unshift({
+            id: 'rd-own-' + Date.now(),
+            tag: '點數兌換',
+            tagType: 'redeem',
+            title: r.title,
+            desc: r.desc,
+            exp: '2026/12/31 到期',
+            code: 'RMD-PT-' + Math.floor(1000 + Math.random() * 9000),
+            discount: r.discount,
+            minSpend: r.minSpend,
+            claimed: true,
+            used: false
+          });
+          syncPointsDisplay();
+          renderCouponPack();
+          renderPickupItems();
+          showToast(`已花費 ${r.cost} pt 兌換「${r.title}」！`);
           return;
         }
         const barBtn = e.target.closest('[data-show-barcode]');
@@ -1135,6 +1219,7 @@
         const arr = [];
         for (let m = 11*60+30; m <= 20*60; m += 30) arr.push(`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);
         sel.innerHTML = arr.map(s => `<option value="${s}" ${s==='12:30'?'selected':''}>${s}</option>`).join('');
+        syncWaitDisplay();
       }
       document.getElementById('guests-minus-btn').addEventListener('click', () => { if (state.bookingGuests>1) { state.bookingGuests--; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
       document.getElementById('guests-plus-btn').addEventListener('click', () => { if (state.bookingGuests<10) { state.bookingGuests++; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
@@ -1147,7 +1232,9 @@
         document.getElementById('confirm-guests-text').textContent = state.bookingGuests + ' 位';
         document.getElementById('confirm-name-seat-text').textContent = `${document.getElementById('booking-name').value}（${document.querySelector('input[name="booking-seat"]:checked').value}）`;
         document.getElementById('booking-confirm-view').classList.remove('hidden');
-        showToast('訂位成功！代號：' + code);
+        state.waitGroups += 1;
+        syncWaitDisplay();
+        showToast('訂位成功！代號：' + code + '（候位組數已即時更新）');
       });
       document.getElementById('booking-reset-btn').addEventListener('click', () => document.getElementById('booking-confirm-view').classList.add('hidden'));
 
@@ -1177,7 +1264,7 @@
         }).join('');
 
         let discount = 0;
-        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed);
+        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed && !x.used);
         if (c && subTotal >= c.minSpend) discount = c.discount;
         const finalPrice = Math.max(0, subTotal - discount);
 
@@ -1215,8 +1302,11 @@
         let sub = 0;
         const lines = chosen.map(p => { const q = p.selectedQty; p.stock -= q; p.selectedQty = 0; sub += q * p.price; return { id: p.id, name: p.name, qty: q }; });
         let discount = 0;
-        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed);
-        if (c && sub >= c.minSpend) discount = c.discount;
+        const c = state.coupons.find(x => x.id === state.selectedCouponId && x.claimed && !x.used);
+        if (c && sub >= c.minSpend) {
+          discount = c.discount;
+          c.used = true;
+        }
         state.orderSeq++;
         const code = 'PU-' + state.orderSeq;
         state.pickupOrders.unshift({ code, slot: document.getElementById('pickup-slot-select').value, items: lines, total: Math.max(0, sub - discount), status: 'active' });
@@ -1224,7 +1314,7 @@
         renderCouponPack();
         renderPickupItems();
         renderPickupOrders();
-        showToast('預訂成功！取餐碼：' + code);
+        showToast(discount > 0 ? `預訂成功！取餐碼：${code}（折價券已自動核銷）` : `預訂成功！取餐碼：${code}`);
       });
       document.getElementById('pickup-orders-list').addEventListener('click', e => {
         const btn = e.target.closest('[data-cancel-code]');
@@ -1256,8 +1346,8 @@
         if (state.surveyCompleted) return;
         state.surveyCompleted = true;
         state.points += 50;
-        document.getElementById('mailbox-points-value').textContent = state.points + ' pt';
-        document.getElementById('header-points-text').textContent = state.points + ' pt';
+        syncPointsDisplay();
+        renderCouponPack();
         const pill = document.getElementById('survey-mail-status');
         pill.textContent = '已回報・獎勵已領取'; pill.classList.add('completed');
         document.getElementById('survey-submit-btn').disabled = true;
@@ -1271,11 +1361,12 @@
         mailPill.textContent = '已完成・+50 pt';
         const mailSub = document.getElementById('home-mail-sub');
         mailSub.className = 'quick-card-meta';
-        mailSub.textContent = '風味調查已回報・點數已入帳';
-        showToast('問卷回報完成！獲得 +50 揉米點數');
+        mailSub.textContent = '風味調查已回報・快去點數兌換';
+        showToast('問卷回報完成！獲得 +50 pt，可前往「點數兌換」換券');
       });
 
       initBookingForm();
+      syncPointsDisplay();
       renderMenuGrid();
       renderCouponPack();
       renderPickupItems();
