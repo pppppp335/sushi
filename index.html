@@ -121,6 +121,12 @@
       border-radius: 999px; border: 1.5px solid var(--deep-green); color: var(--deep-green);
       font-size: 14px; font-weight: 700; background: transparent;
     }
+    .btn-cancel-booking {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 11px 18px;
+      border-radius: 999px; border: 1.5px solid #F6B8A8; background: rgba(217, 83, 47, 0.22);
+      color: #FFE4DC; font-size: 14px; font-weight: 700;
+    }
+    .btn-cancel-booking:hover { background: rgba(217, 83, 47, 0.38); }
     .panel-card {
       background: var(--card-bg); border: 1px solid var(--border-warm); border-radius: var(--radius-lg);
       padding: 20px 18px; box-shadow: var(--shadow-soft);
@@ -303,26 +309,20 @@
     .wait-status-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 6px; }
     .booking-confirm-card {
       background: linear-gradient(160deg, #234232 0%, #2d533f 100%); color: var(--bg-apricot);
-      border-radius: var(--radius-lg); padding: 20px 18px; box-shadow: var(--shadow-soft);
+      border-radius: var(--radius-lg); padding: 22px 18px; box-shadow: var(--shadow-soft);
     }
     .booking-confirm-card.hidden { display: none; }
     .confirm-badge {
       display: inline-flex; align-items: center; gap: 6px; background: var(--wheat-yellow); color: var(--deep-green);
-      font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+      font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px; margin-bottom: 12px;
     }
-    .confirm-code { font-size: 22px; font-weight: 900; color: var(--wheat-yellow); margin-bottom: 4px; }
+    .confirm-code { font-size: 24px; font-weight: 900; color: var(--wheat-yellow); margin-bottom: 4px; }
     .confirm-detail-grid {
-      margin-top: 12px; background: rgba(245, 239, 228, 0.1); border: 1px solid rgba(230, 211, 163, 0.3);
-      border-radius: 12px; padding: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+      margin-top: 14px; background: rgba(245, 239, 228, 0.1); border: 1px solid rgba(230, 211, 163, 0.3);
+      border-radius: 12px; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
     }
     .confirm-detail-item span { display: block; font-size: 11.5px; color: rgba(245, 239, 228, 0.72); }
-    .confirm-detail-item strong { font-size: 14px; color: #fff; }
-    .bookings-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
-    .booking-ticket {
-      background: var(--bg-apricot-soft); border: 1.5px solid var(--deep-green); border-radius: var(--radius-md);
-      padding: 14px;
-    }
-    .booking-ticket.cancelled { border-color: var(--border-warm); background: #F4EFE6; opacity: 0.82; }
+    .confirm-detail-item strong { font-size: 14.5px; color: #fff; }
     .info-side-card { background: var(--sage-soft); border: 1px solid var(--sage-green); border-radius: var(--radius-lg); padding: 18px; }
     .info-side-card h3 { font-size: 16px; font-weight: 800; color: var(--deep-green); margin-bottom: 8px; }
     .info-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
@@ -375,7 +375,7 @@
     }
     .order-ticket.cancelled { border-color: var(--border-warm); background: #F4EFE6; opacity: 0.82; }
     .ticket-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
-    .ticket-code { font-size: 20px; font-weight: 900; color: var(--deep-green); }
+    .ticket-code { font-size: 21px; font-weight: 900; color: var(--deep-green); }
     .ticket-status { font-size: 12px; font-weight: 800; padding: 3px 10px; border-radius: 999px; background: var(--wheat-yellow); color: var(--deep-green); }
     .ticket-status.cancelled { background: #DDD5C7; color: var(--ink-muted); }
     .ticket-slot { font-size: 13.5px; font-weight: 700; color: var(--terracotta); margin-bottom: 8px; }
@@ -676,7 +676,7 @@
       <div class="section-head">
         <div>
           <h2>線上訂位・縱谷創生店內用席</h2>
-          <p>提供 11:30–20:00 每 30 分鐘梯次預約；取消訂位將自動回補即時候位組數。</p>
+          <p>提供 11:30–20:00 每 30 分鐘梯次預約，即時同步顯示門市候位組數，並支援取消訂位。</p>
         </div>
       </div>
       <div class="two-col-layout">
@@ -714,11 +714,10 @@
             </div>
           </div>
 
-          <!-- 最新訂位確認卡 -->
           <div id="booking-confirm-view" class="booking-confirm-card hidden">
             <div class="confirm-badge">✓ 訂位已確認保留</div>
             <div class="confirm-code" id="confirm-code-text">RMD-0000</div>
-            <p style="font-size:13.5px;">現場出示此代號即可入座；若行程變更可於下方取消。</p>
+            <p style="font-size:13.5px;">現場出示此代號即可入座。</p>
             <div class="confirm-detail-grid">
               <div class="confirm-detail-item"><span>預約日期</span><strong id="confirm-date-text">—</strong></div>
               <div class="confirm-detail-item"><span>入座時段</span><strong id="confirm-time-text">—</strong></div>
@@ -726,24 +725,17 @@
               <div class="confirm-detail-item"><span>座位與貴賓</span><strong id="confirm-name-seat-text">—</strong></div>
             </div>
             <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-cancel-booking" id="booking-cancel-btn">取消訂位</button>
               <button type="button" class="btn-secondary-light" id="booking-reset-btn">新增另一筆訂位</button>
-              <button type="button" class="btn-primary" data-jump-tab="menu">預先瀏覽產地菜單</button>
+              <button type="button" class="btn-primary" data-jump-tab="menu">瀏覽產地菜單</button>
             </div>
           </div>
-
-          <!-- 我的訂位紀錄（可取消並回補候位） -->
-          <div class="panel-card" style="padding:18px;">
-            <h3 style="font-size:16px; font-weight:800; color:var(--deep-green); margin-bottom:4px;">我的訂位紀錄</h3>
-            <p style="font-size:12.5px; color:var(--ink-muted);">取消預約後，即時候位組數將自動 -1 回補。</p>
-            <div id="booking-records-list" class="bookings-list"></div>
-          </div>
-
           <div class="info-side-card">
             <h3>池上－鹿野線門市訂位須知</h3>
             <ul class="info-list">
               <li>北距池上米倉 12km、南距鹿野高台 18km。</li>
               <li>座位保留 10 分鐘；趕熱氣球光雕音樂會可搭配「隨手取」。</li>
-              <li>送出預約 +1 組、取消預約 -1 組，全程即時同步。</li>
+              <li>送出預約候位組數自動 +1；取消訂位將自動 -1 同步更新。</li>
             </ul>
           </div>
         </div>
@@ -966,7 +958,7 @@
         couponSubTab: 'claim',
         waitGroups: 3,
         bookingGuests: 2,
-        bookings: [],
+        currentBookingCode: null,
         points: 0,
         surveyStar: 5,
         surveyCompleted: false,
@@ -1005,10 +997,10 @@
       }
 
       function syncWaitDisplay() {
-        const eta = state.waitGroups > 0 ? state.waitGroups * 5 : 0;
+        const eta = state.waitGroups === 0 ? 0 : Math.max(5, state.waitGroups * 5);
         document.getElementById('home-wait-pill').textContent = `候位 ${state.waitGroups} 組`;
         document.getElementById('booking-wait-count').textContent = `${state.waitGroups} 組`;
-        document.getElementById('booking-wait-eta').textContent = state.waitGroups > 0 ? `預估等候約 ${eta} 分鐘` : '目前免等候';
+        document.getElementById('booking-wait-eta').textContent = state.waitGroups === 0 ? '目前免等候' : `預估等候約 ${eta} 分鐘`;
       }
 
       function switchTab(tabName) {
@@ -1226,7 +1218,7 @@
         renderPickupItems();
       });
 
-      /* Booking + Cancel & Restore Waitlist */
+      /* Booking */
       function initBookingForm() {
         const d = document.getElementById('booking-date');
         const t = new Date();
@@ -1236,66 +1228,34 @@
         for (let m = 11*60+30; m <= 20*60; m += 30) arr.push(`${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`);
         sel.innerHTML = arr.map(s => `<option value="${s}" ${s==='12:30'?'selected':''}>${s}</option>`).join('');
         syncWaitDisplay();
-        renderBookingRecords();
-      }
-      function renderBookingRecords() {
-        const list = document.getElementById('booking-records-list');
-        if (!state.bookings.length) {
-          list.innerHTML = '<div style="padding:16px; text-align:center; background:var(--bg-apricot-soft); border:1px dashed var(--border-warm); border-radius:12px; color:var(--ink-muted); font-size:13px;">尚無預約紀錄，送出表單後可在此取消。</div>';
-          return;
-        }
-        list.innerHTML = state.bookings.map(b => `
-          <div class="booking-ticket ${b.status==='cancelled'?'cancelled':''}">
-            <div class="ticket-top">
-              <span style="font-size:16px; font-weight:900; color:var(--deep-green);">${b.code}</span>
-              <span class="ticket-status ${b.status==='cancelled'?'cancelled':''}">${b.status==='cancelled'?'已取消・候位已回補':'已保留'}</span>
-            </div>
-            <div style="font-size:13px; color:var(--ink-muted); margin-bottom:8px;">
-              ${b.date} ${b.time}・${b.guests} 位・${b.seat}（${b.name}）
-            </div>
-            ${b.status!=='cancelled'
-              ? `<button type="button" class="btn-cancel-order" data-cancel-booking="${b.code}">取消訂位並回補候位</button>`
-              : ''}
-          </div>
-        `).join('');
       }
       document.getElementById('guests-minus-btn').addEventListener('click', () => { if (state.bookingGuests>1) { state.bookingGuests--; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
       document.getElementById('guests-plus-btn').addEventListener('click', () => { if (state.bookingGuests<10) { state.bookingGuests++; document.getElementById('guests-display').textContent = state.bookingGuests + ' 位貴賓'; } });
       document.getElementById('booking-form').addEventListener('submit', e => {
         e.preventDefault();
         const code = 'RMD-' + Math.floor(1000 + Math.random()*9000);
-        const record = {
-          code,
-          date: document.getElementById('booking-date').value,
-          time: document.getElementById('booking-time').value,
-          guests: state.bookingGuests,
-          seat: document.querySelector('input[name="booking-seat"]:checked').value,
-          name: document.getElementById('booking-name').value || '旅人',
-          status: 'active'
-        };
-        state.bookings.unshift(record);
+        state.currentBookingCode = code;
         document.getElementById('confirm-code-text').textContent = code;
-        document.getElementById('confirm-date-text').textContent = record.date;
-        document.getElementById('confirm-time-text').textContent = record.time;
-        document.getElementById('confirm-guests-text').textContent = record.guests + ' 位';
-        document.getElementById('confirm-name-seat-text').textContent = `${record.name}（${record.seat}）`;
+        document.getElementById('confirm-date-text').textContent = document.getElementById('booking-date').value;
+        document.getElementById('confirm-time-text').textContent = document.getElementById('booking-time').value;
+        document.getElementById('confirm-guests-text').textContent = state.bookingGuests + ' 位';
+        document.getElementById('confirm-name-seat-text').textContent = `${document.getElementById('booking-name').value}（${document.querySelector('input[name="booking-seat"]:checked').value}）`;
         document.getElementById('booking-confirm-view').classList.remove('hidden');
         state.waitGroups += 1;
         syncWaitDisplay();
-        renderBookingRecords();
-        showToast('訂位成功！代號：' + code + '（候位組數已 +1）');
+        showToast('訂位成功！代號：' + code + '（候位組數已即時更新）');
       });
-      document.getElementById('booking-reset-btn').addEventListener('click', () => document.getElementById('booking-confirm-view').classList.add('hidden'));
-      document.getElementById('booking-records-list').addEventListener('click', e => {
-        const btn = e.target.closest('[data-cancel-booking]');
-        if (!btn) return;
-        const b = state.bookings.find(x => x.code === btn.getAttribute('data-cancel-booking'));
-        if (!b || b.status === 'cancelled') return;
-        b.status = 'cancelled';
-        state.waitGroups = Math.max(0, state.waitGroups - 1);
+      document.getElementById('booking-cancel-btn').addEventListener('click', () => {
+        const code = state.currentBookingCode || '';
+        document.getElementById('booking-confirm-view').classList.add('hidden');
+        state.currentBookingCode = null;
+        if (state.waitGroups > 0) state.waitGroups -= 1;
         syncWaitDisplay();
-        renderBookingRecords();
-        showToast(`已取消訂位 ${b.code}，候位組數已 -1 回補`);
+        showToast(`已取消訂位 ${code}（候位組數已同步更新）`);
+      });
+      document.getElementById('booking-reset-btn').addEventListener('click', () => {
+        state.currentBookingCode = null;
+        document.getElementById('booking-confirm-view').classList.add('hidden');
       });
 
       /* Pickup */
